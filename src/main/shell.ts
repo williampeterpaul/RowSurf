@@ -5,7 +5,7 @@ import type { Agent } from '@/preload';
 type Shell = {
   /** Each agent's own installer. Codex's would end by offering to start Codex, without RowSurf's server. */
   installers: Record<Agent, string>;
-  /** What each agent opens with. Codex takes the MCP server as flags, since it reads a folder's own config only once the folder is trusted. */
+  /** What each agent opens with. Claude Code would look for its Chrome extension in the browsers' folders, which macOS blocks with a warning that names RowSurf. Codex takes the MCP server as flags, since it reads a folder's own config only once the folder is trusted. */
   commands: Record<Agent, string>;
   /** Runs an agent in the user's shell, asking to install it first if it's missing, and leaves the shell open after it. */
   open: (
@@ -39,7 +39,7 @@ const unix: Shell = {
       'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
   },
   commands: {
-    claude: `claude --settings '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":${hook}}]}]}}'`,
+    claude: `claude --no-chrome --settings '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":${hook}}]}]}}'`,
     codex: `codex -c "mcp_servers.rowsurf.url=$ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type="command",command=${hook}}]}]'`
   },
   open: (agent, args) => {
@@ -90,7 +90,7 @@ const windows: Shell = {
       '$env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex'
   },
   commands: {
-    claude: `claude --settings '${`{"hooks":{"SessionStart":[{"hooks":[{"type":"command","shell":"powershell","command":"${hookWindows}"}]}]}}`.replaceAll(
+    claude: `claude --no-chrome --settings '${`{"hooks":{"SessionStart":[{"hooks":[{"type":"command","shell":"powershell","command":"${hookWindows}"}]}]}}`.replaceAll(
       '"',
       '\\"'
     )}'`,
