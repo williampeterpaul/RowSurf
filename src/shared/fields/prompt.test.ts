@@ -127,9 +127,9 @@ describe('prompt.script', () => {
         code: `{{field:${id(2)}}}`
       }).fields
     ).toEqual([id(1)]);
-    expect(
-      references.script({ code: `{{field:${id(2)}}}` }).fields
-    ).toEqual([id(2)]);
+    expect(references.script({ code: `{{field:${id(2)}}}` }).fields).toEqual([
+      id(2)
+    ]);
     expect(issues(undefined)).toEqual([
       ['', 'Describe it, or write its JavaScript']
     ]);

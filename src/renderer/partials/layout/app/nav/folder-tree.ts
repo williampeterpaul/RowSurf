@@ -82,8 +82,7 @@ const place = (
     (rowAfter?.parent ??
       ((rowBefore?.parent ?? rowBefore?.id) === item?.parent && item?.parent));
   const canCombine =
-    !item?.tables &&
-    (combine ? !!target : !rowBefore?.open && !rowAfter?.open);
+    !item?.tables && (combine ? !!target : !rowBefore?.open && !rowAfter?.open);
 
   return { target, rowBefore, rowAfter, parent: parent || false, canCombine };
 };
@@ -164,9 +163,8 @@ const reorder = (
     };
 
   const index =
-    entries.findIndex(
-      ({ id }) => id === (rowBefore?.parent ?? rowBefore?.id)
-    ) + 1;
+    entries.findIndex(({ id }) => id === (rowBefore?.parent ?? rowBefore?.id)) +
+    1;
 
   return { order: entries.toSpliced(index, 0, item) };
 };

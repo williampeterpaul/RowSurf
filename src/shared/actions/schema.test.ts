@@ -248,7 +248,9 @@ describe('lemlist', () => {
 
   it('needs a column for the email or the LinkedIn profile, and a campaign by its ID', () => {
     expect(
-      issues(lemlist.safeParse(payload(fieldsFrom(lemlistPreset), '../team?x=')))
+      issues(
+        lemlist.safeParse(payload(fieldsFrom(lemlistPreset), '../team?x='))
+      )
     ).toEqual({
       campaign: 'Select a campaign',
       'content.0.value': 'Select a column for the email or the LinkedIn profile'

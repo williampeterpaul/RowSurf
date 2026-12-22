@@ -22,11 +22,21 @@ const editor = {
   }
 };
 
+/** Writes the licenses of the packages each build bundles beside it, as they require of an app that ships them. */
+const license = { fileName: 'licenses.md' };
+
 /** Main with the core beside it as a second entry, the preload, and the window's pages. */
 export default defineConfig({
   main: {
     resolve: { alias },
     plugins: [
+      {
+        name: 'licenses',
+        // The core's workers are builds of their own, never written, whose lists would replace the core's.
+        config: ({ build }) => ({
+          build: { license: build?.write !== false && license }
+        })
+      },
       {
         name: 'migrations',
         // Beside the core, which applies them from its own folder, as its source does in tests.
@@ -64,7 +74,7 @@ export default defineConfig({
       }
     ],
     // Minified, as Vite builds pages, and every asset a file of its own: the pages' policy loads fonts from the app, not from data URLs.
-    build: { minify: true, assetsInlineLimit: 0 },
+    build: { license, minify: true, assetsInlineLimit: 0 },
     server: { host: '127.0.0.1', port: 5173, strictPort: true }
   }
 });

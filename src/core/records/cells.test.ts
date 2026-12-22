@@ -164,13 +164,11 @@ describe('queue', () => {
     const fit = field(leads.id);
     const [ada] = add(leads.id, ['ada', 'bob']);
 
-    expect(
-      cells.queue(db, leads.id, [fit.id], { items: [ada] })
-    ).toHaveLength(1);
-    expect(states(fit.id)).toEqual({ [ada]: 'queued' });
-    expect(cells.queue(db, leads.id, [fit.id], { items: [] })).toEqual(
-      []
+    expect(cells.queue(db, leads.id, [fit.id], { items: [ada] })).toHaveLength(
+      1
     );
+    expect(states(fit.id)).toEqual({ [ada]: 'queued' });
+    expect(cells.queue(db, leads.id, [fit.id], { items: [] })).toEqual([]);
   });
 
   it('skips done cells unless forced, and requeues the rest', () => {
@@ -203,9 +201,9 @@ describe('queue', () => {
       [cat]: 'queued'
     });
 
-    expect(
-      cells.queue(db, leads.id, [fit.id], { force: true })
-    ).toHaveLength(1);
+    expect(cells.queue(db, leads.id, [fit.id], { force: true })).toHaveLength(
+      1
+    );
     expect(states(fit.id)).toEqual({
       [ada]: 'queued',
       [bob]: 'queued',
@@ -224,9 +222,7 @@ describe('queue', () => {
     expect(cells.queue(db, leads.id, [fit.id])).toHaveLength(1);
     expect(states(fit.id)).toEqual({ [ada]: 'running', [bob]: 'queued' });
 
-    expect(cells.queue(db, leads.id, [fit.id], { force: true })).toEqual(
-      []
-    );
+    expect(cells.queue(db, leads.id, [fit.id], { force: true })).toEqual([]);
     expect(states(fit.id)).toEqual({ [ada]: 'running', [bob]: 'queued' });
   });
 });
@@ -238,11 +234,9 @@ describe('reserve', () => {
     const [ada, bob] = add(leads.id, ['ada', 'bob', 'cat']);
 
     cells.queue(db, leads.id, [fit.id], { items: [ada, bob] });
-    const ids = (cells.batch(db, leads.id, fit.id, 10)).map(
-      ({ id }) => id
-    );
+    const ids = cells.batch(db, leads.id, fit.id, 10).map(({ id }) => id);
 
-    expect((cells.reserve(db, ids)).sort()).toEqual([...ids].sort());
+    expect(cells.reserve(db, ids).sort()).toEqual([...ids].sort());
     expect(cells.reserve(db, ids)).toEqual([]);
     expect(cells.reserve(db, [])).toEqual([]);
     expect(states(fit.id)).toEqual({
@@ -260,15 +254,13 @@ describe('start', () => {
     const [ada, bob] = add(leads.id, ['ada', 'bob']);
 
     cells.queue(db, leads.id, [fit.id]);
-    const ids = (cells.batch(db, leads.id, fit.id, 10)).map(
-      ({ id }) => id
-    );
+    const ids = cells.batch(db, leads.id, fit.id, 10).map(({ id }) => id);
 
     expect(cells.start(db, ids)).toEqual([]);
 
     cells.reserve(db, ids);
 
-    expect((cells.start(db, ids)).sort()).toEqual([...ids].sort());
+    expect(cells.start(db, ids).sort()).toEqual([...ids].sort());
     expect(cells.start(db, ids)).toEqual([]);
     expect(states(fit.id)).toEqual({
       [ada]: 'running',
@@ -337,9 +329,9 @@ describe('next', () => {
     const [entry] = startCells(leads.id, title.id, 1);
 
     expect(
-      cells.batch(db, leads.id, fit.id, 10, [title.id]).map(
-        ({ itemId }) => itemId
-      )
+      cells
+        .batch(db, leads.id, fit.id, 10, [title.id])
+        .map(({ itemId }) => itemId)
     ).toEqual([bob]);
 
     end(entry, {
@@ -350,9 +342,9 @@ describe('next', () => {
     });
 
     expect(
-      (cells.batch(db, leads.id, fit.id, 10, [title.id])).map(
-        ({ itemId }) => itemId
-      )
+      cells
+        .batch(db, leads.id, fit.id, 10, [title.id])
+        .map(({ itemId }) => itemId)
     ).toEqual([ada, bob]);
     expect(cells.batch(db, leads.id, fit.id, 10)).toHaveLength(2);
   });
@@ -386,9 +378,7 @@ describe('response', () => {
       hash: 'theirs'
     });
 
-    expect(
-      (cells.cache(db, 'w1', ['same', 'theirs'])).get('same')
-    ).toEqual({
+    expect(cells.cache(db, 'w1', ['same', 'theirs']).get('same')).toEqual({
       value: 'Yes',
       metadata: { reasoning: 'Says so' },
       hash: 'same'
@@ -516,9 +506,7 @@ describe('complete', () => {
     expect(end(saved, result)).toBe(true);
     expect(end(saved, { state: 'error', error: 'Late' })).toBeUndefined();
     expect(end(queued, result)).toBeUndefined();
-    expect(
-      end(queued, { state: 'error', error: 'Down' })
-    ).toBeUndefined();
+    expect(end(queued, { state: 'error', error: 'Down' })).toBeUndefined();
 
     const states = Object.fromEntries(
       cells
@@ -602,7 +590,7 @@ describe('write', () => {
     const leads = table();
     const notes = field(leads.id, { type: 'static' });
     const [ada] = add(leads.id, ['ada']);
-    const [eve] = add((table('w2')).id, ['eve'], 'w2');
+    const [eve] = add(table('w2').id, ['eve'], 'w2');
 
     expect(
       cells.write(db, notes, [
@@ -671,11 +659,9 @@ describe('counts', () => {
     cells.queue(db, leads.id, [a.id], { items: [ada] });
 
     expect(
-      (cells.counts(db, leads.id, [a.id], [ada, bob])).get(a.id)
+      cells.counts(db, leads.id, [a.id], [ada, bob]).get(a.id)
     ).toMatchObject({ queued: 1, empty: 1 });
-    expect(
-      (cells.counts(db, leads.id, [a.id], [])).get(a.id)
-    ).toMatchObject({
+    expect(cells.counts(db, leads.id, [a.id], []).get(a.id)).toMatchObject({
       queued: 0,
       empty: 0
     });

@@ -28,9 +28,5 @@ export type Runner = {
   cache?: boolean;
   /** What a cell asks, from its inputs; a TRPCError it throws fails the cell with its message, unasked. */
   render: (field: Field, inputs: Inputs) => string;
-  execute: (
-    field: Column,
-    payload: string,
-    db: Database
-  ) => Promise<Outcome>;
+  execute: (field: Column, payload: string, db: Database) => Promise<Outcome>;
 };

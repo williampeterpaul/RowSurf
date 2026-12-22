@@ -559,9 +559,9 @@ describe('fields', () => {
     await service.update(db, mine, { id: field.id, condition: null });
     service.remove(db, fit.id, mine);
 
-    expect(service.list(db, mine, { table: leads.id }).map(({ id }) => id)).toEqual([
-      field.id
-    ]);
+    expect(
+      service.list(db, mine, { table: leads.id }).map(({ id }) => id)
+    ).toEqual([field.id]);
   });
 
   it('writes a described formula once for what its column holds, keeps it on copies that bring their code, and writes it again when that or a column it reads changes', async () => {

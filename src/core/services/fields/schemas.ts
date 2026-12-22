@@ -39,10 +39,7 @@ const variant = (type: Field['type']) => {
     .describe(`${types[type].name}: ${types[type].description}`);
 };
 
-const keys = Object.keys(controls) as [
-  Field['control'],
-  ...Field['control'][]
-];
+const keys = Object.keys(controls) as [Field['control'], ...Field['control'][]];
 
 const column = z
   .discriminatedUnion(

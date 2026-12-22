@@ -5,6 +5,11 @@
   "version": "0.1.0",
   "main": "out/main/index.js",
   "private": true,
+  "description": "The open GTM spreadsheet for your desktop",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "build": "vitest run && electron-vite build",
@@ -20,6 +25,7 @@
     "lint:fix": "eslint --fix . --ext .ts,.tsx",
     "typecheck": "tsc -b",
     "pretty": "prettier --write \"{,!(dist|out)/**/}*.{js,jsx,json,ts,tsx,css}\"",
+    "pretty:check": "prettier --check \"{,!(dist|out)/**/}*.{js,jsx,json,ts,tsx,css}\"",
     "knip": "knip",
     "migration": "drizzle-kit generate",
     "bench": "node scripts/bench/run.mjs"

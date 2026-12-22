@@ -20,10 +20,7 @@ export class FullEnrichApi extends AccountApi {
 
   readonly contact = {
     /** Starts enriching up to 100 contacts, each with the fields it asks for: its ID, to read it by. */
-    enrich: async (body: {
-      name: string;
-      data: Contact[];
-    }): Promise<string> =>
+    enrich: async (body: { name: string; data: Contact[] }): Promise<string> =>
       schema.enrich.parse(await this.post('/contact/enrich/bulk', body))
         .enrichment_id
   };

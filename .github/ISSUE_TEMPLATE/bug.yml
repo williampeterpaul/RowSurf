@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in RowSurf doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please search the open and closed issues first. Leave API keys and
+        people's real details out of everything you paste, screenshots included.
+        Report security problems privately instead, as SECURITY.md says.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: The steps, from opening the app.
+      placeholder: |
+        1. Import a CSV with…
+        2. Add a Formula column…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: RowSurf version
+      description: From the app menu's About item, or the commit if you run it from source.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: macOS 26.2, Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Error messages, a screenshot, or the provider if a column's run failed.

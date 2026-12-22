@@ -236,10 +236,7 @@ const cache = (
     .all();
   const lookup = new Map<string, Value>();
 
-  for (const [id, entriesGroup] of Map.groupBy(
-    list,
-    (entry) => entry.fieldId
-  ))
+  for (const [id, entriesGroup] of Map.groupBy(list, (entry) => entry.fieldId))
     for (const { item, value } of rows.values(
       db,
       {
@@ -280,7 +277,9 @@ const end = (
     ({ result }) => result.state === 'skipped'
   );
   const errors = list.filter(
-    (entry): entry is typeof entry & { result: { state: 'error'; error: string } } =>
+    (
+      entry
+    ): entry is typeof entry & { result: { state: 'error'; error: string } } =>
       entry.result.state === 'error'
   );
 

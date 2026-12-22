@@ -57,7 +57,9 @@ describe('views', () => {
     const data = service.list(db, scope, { table: agencies.id });
 
     expect(data).toMatchObject([{ name: 'Recent', filters }]);
-    expect(service.list(db, scopeOther, { table: agencies.id })).toHaveLength(0);
+    expect(service.list(db, scopeOther, { table: agencies.id })).toHaveLength(
+      0
+    );
   });
 
   it('is named after its filters when given no name, or All rows without any', () => {
