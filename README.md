@@ -10,16 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/williampeterpaul/RowSurf/releases/latest"><img src=".github/assets/download.svg" alt="Download RowSurf" width="260"></a><br>
-  For macOS, Windows and Linux
-</p>
-
-<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: AGPL-3.0"></a>
 </p>
 
 <p align="center">
   <a href="#features">Features</a>
+  ·
+  <a href="https://github.com/williampeterpaul/RowSurf/releases/latest">Download</a>
   ·
   <a href="https://www.rowsurf.com/slack">Join our Slack community</a>
 </p>
