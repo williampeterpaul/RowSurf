@@ -57,7 +57,7 @@ const AppLayout: FunctionComponent<Props> = ({ children }) => {
   });
   const [asideOpened, setAsideOpened] = useLocalStorage({
     key: 'layout:aside',
-    defaultValue: false,
+    defaultValue: true,
     getInitialValueInEffect: false
   });
   const [sizes, setSizes] = useLocalStorage<AppShellResizeSizes>({
@@ -115,6 +115,11 @@ const AppLayout: FunctionComponent<Props> = ({ children }) => {
       event.currentTarget.contains(event.target)
     )
       setSide(event.target.closest('[data-side=aside]') ? 'aside' : 'main');
+  };
+
+  const toggleAside = () => {
+    setAsideOpened((opened) => !opened);
+    setSide('aside');
   };
 
   return (
@@ -181,10 +186,7 @@ const AppLayout: FunctionComponent<Props> = ({ children }) => {
             >
               {desktop && asideOpened && <Sessions hotkeys={panel} />}
               <Jobs />
-              <IconButton
-                label='Toggle side panel'
-                onClick={() => setAsideOpened((opened) => !opened)}
-              >
+              <IconButton label='Toggle side panel' onClick={toggleAside}>
                 <IconLayoutSidebarRight size={16} />
               </IconButton>
             </Group>
@@ -196,7 +198,11 @@ const AppLayout: FunctionComponent<Props> = ({ children }) => {
             <Group justify='flex-end' p='xs' pb={0} hiddenFrom='sm'>
               <CloseButton onClick={navMobile.close} aria-label='Close menu' />
             </Group>
-            <Navbar compact={compact} onNavigate={navMobile.close} />
+            <Navbar
+              compact={compact}
+              onNavigate={navMobile.close}
+              onToggleAgent={toggleAside}
+            />
           </div>
         </AppShell.Navbar>
 

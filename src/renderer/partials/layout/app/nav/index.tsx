@@ -16,6 +16,7 @@ import {
   IconPlug,
   IconPlus,
   IconRefresh,
+  IconRobot,
   IconSelector,
   IconSettings
 } from '@tabler/icons-react';
@@ -99,9 +100,14 @@ const WorkspaceButton: FunctionComponent = () => {
 type Props = {
   compact?: boolean;
   onNavigate?: () => void;
+  onToggleAgent: () => void;
 };
 
-const Navbar: FunctionComponent<Props> = ({ compact = false, onNavigate }) => {
+const Navbar: FunctionComponent<Props> = ({
+  compact = false,
+  onNavigate,
+  onToggleAgent
+}) => {
   const workspaces = useContext(WorkspacesContext);
 
   const settings = useSettings();
@@ -120,6 +126,11 @@ const Navbar: FunctionComponent<Props> = ({ compact = false, onNavigate }) => {
       icon: IconPlug,
       label: 'Integrations',
       onClick: () => settings.open('integration')
+    },
+    {
+      icon: IconRobot,
+      label: 'Agent',
+      onClick: onToggleAgent
     }
   ];
 
