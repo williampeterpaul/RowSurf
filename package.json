@@ -86,7 +86,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
-    "read-excel-file": "9.3.29",
+    "read-excel-file": "9.3.30",
     "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
