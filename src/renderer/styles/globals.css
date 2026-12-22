@@ -1,0 +1,214 @@
+@layer theme, base, mantine, components, utilities;
+@import 'tailwindcss';
+
+@theme {
+  /* Mantine's breakpoints are the only ones: responsive props, hiddenFrom and
+     visibleFrom, and useMediaQuery with theme.breakpoints. */
+  --breakpoint-*: initial;
+
+  --animate-typing: typing 1.2s ease-in-out infinite;
+  /* Fades in what stands in for something loading, once the wait is long enough to notice. */
+  --animate-appear: appear 200ms ease-out 150ms backwards;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes typing {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-body: var(--mantine-color-body);
+  --color-surface: var(--app-surface-color);
+  --color-border: var(--app-border-color);
+  --color-hover: var(--app-hover-color);
+  --color-text: var(--mantine-color-text);
+  --color-dimmed: var(--mantine-color-dimmed);
+  --color-primary: var(--mantine-primary-color-filled);
+
+  --text-*: initial;
+  --text-xs: var(--mantine-font-size-xs);
+  --text-sm: var(--mantine-font-size-sm);
+  --text-md: var(--mantine-font-size-md);
+  --text-lg: var(--mantine-font-size-lg);
+  --text-xl: var(--mantine-font-size-xl);
+
+  --radius-*: initial;
+  --radius-xs: var(--mantine-radius-xs);
+  --radius-sm: var(--mantine-radius-sm);
+  --radius-md: var(--mantine-radius-md);
+  --radius-lg: var(--mantine-radius-lg);
+  --radius-xl: var(--mantine-radius-xl);
+}
+
+@custom-variant collapsed {
+  [data-collapsed] & {
+    @slot;
+  }
+}
+
+.mantine-AppShell-root[data-nav-collapsed] {
+  --app-shell-navbar-width: 44px !important;
+  --app-shell-navbar-offset: 44px !important;
+}
+
+/* A row that drags takes a click first, so it keeps the arrow until it's held. */
+div[data-rfd-drag-handle-draggable-id] {
+  cursor: default;
+}
+
+@utility tint {
+  background-image: linear-gradient(
+    var(--app-hover-color),
+    var(--app-hover-color)
+  );
+}
+
+@utility drag {
+  app-region: drag;
+
+  & :is(a, button, input, select, textarea, [tabindex]) {
+    app-region: no-drag;
+  }
+}
+
+@utility markdown {
+  overflow-wrap: break-word;
+  user-select: text;
+
+  & :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1em;
+    margin-bottom: 0.4em;
+    font-size: 1em;
+    line-height: 1.3;
+  }
+
+  & :where(h1) {
+    font-size: 1.3em;
+  }
+
+  & :where(h2) {
+    font-size: 1.15em;
+  }
+
+  & :where(p, ul, ol, pre, table, blockquote) {
+    margin-bottom: 0.75em;
+  }
+
+  & :where(ul, ol) {
+    padding-inline-start: 1.25em;
+  }
+
+  & :where(li) {
+    margin-bottom: 0.2em;
+  }
+
+  & :where(blockquote) {
+    padding: 0.5rem 0.75rem;
+    font-size: inherit;
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@layer base {
+  /* Preflight strips list markers; Mantine's Typography only sets padding and expects them. */
+  .mantine-Typography-root ul {
+    list-style-type: disc;
+  }
+
+  .mantine-Typography-root ol {
+    list-style-type: decimal;
+  }
+
+  .tabler-icon {
+    stroke-width: 1.5;
+  }
+
+  [data-portal] * {
+    app-region: no-drag;
+  }
+
+  /* The theme's focusRing: 'never' only reaches Mantine components, not plain links. */
+  :focus-visible {
+    outline: none;
+  }
+
+  /* The app's own words don't select, as in any desktop app; `select-text` marks what's worth copying. */
+  body {
+    user-select: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scrollbar-color) transparent;
+  }
+}
+
+@layer components {
+  *,
+  ::before,
+  ::after {
+    transition: none;
+  }
+
+  /* Only a link out of the app shows the hand; the theme's cursorType covers labels. */
+  button,
+  [role='button'],
+  [role='option'] {
+    cursor: default;
+  }
+
+  [data-pointer] {
+    --input-cursor: default;
+  }
+
+  [data-mantine-color-scheme='light']
+    :is(.mantine-Popover-dropdown, .mantine-Menu-dropdown) {
+    --popover-border-color: var(--app-border-color);
+  }
+
+  [data-mantine-color-scheme='dark']
+    :is(.mantine-Popover-dropdown, .mantine-Menu-dropdown) {
+    --app-border-color: var(--popover-border-color);
+  }
+
+  .mantine-Typography-root :where(code, kbd) {
+    color: var(--mantine-color-text);
+  }
+
+  .mantine-Typography-root :where(code) {
+    background-color: var(--mantine-color-default-hover);
+  }
+
+  .mantine-Typography-root :where(pre, blockquote) {
+    background-color: var(--app-surface-color);
+  }
+
+  .mantine-Typography-root pre code {
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+}

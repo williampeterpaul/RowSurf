@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx"
+  },
+  "include": ["src/renderer"],
+  // The core and the preload only for the types the window takes from them.
+  "references": [
+    { "path": "./tsconfig.shared.json" },
+    { "path": "./tsconfig.preload.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

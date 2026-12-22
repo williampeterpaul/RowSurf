@@ -1,0 +1,9 @@
+{
+  "ignoreDependencies": ["tailwindcss"],
+  "entry": [
+    "electron-builder.ts",
+    "src/{main,preload,core}/index.ts",
+    "src/core/{query/scan,fields/sandbox}.worker.ts"
+  ],
+  "project": ["**/*.{ts,tsx,mjs}"]
+}

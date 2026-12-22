@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // The preload runs in the window, beside the page, with Electron's renderer side.
+    "lib": ["ESNext", "DOM"],
+    "types": []
+  },
+  "include": ["src/preload"]
+}

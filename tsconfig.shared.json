@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // The web's globals without the DOM, the ones Node has as well: console, URL and Headers.
+    "lib": ["ESNext", "WebWorker"],
+    "types": []
+  },
+  "include": ["src/shared", "src/shared/**/*.json"]
+}

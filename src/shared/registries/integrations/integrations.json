@@ -1,0 +1,313 @@
+[
+  {
+    "key": "OpenAI",
+    "name": "OpenAI",
+    "group": "AI",
+    "description": "Connect with OpenAI to use its AI models",
+    "help": "Create a key on the OpenAI platform under API keys.",
+    "logo": "/images/integrations/openai.svg",
+    "multiple": false,
+    "limits": {
+      "concurrent": 50,
+      "rpm": 5000,
+      "tpm": 3000000
+    }
+  },
+  {
+    "key": "Claude",
+    "name": "Claude",
+    "group": "AI",
+    "description": "Connect with Claude to use Anthropic's AI models",
+    "help": "Create an API key in the Claude Console under API keys, scoped to one workspace, and copy it straight away: the Console shows it only once.",
+    "logo": "/images/integrations/claude.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "TypeSafe",
+    "name": "TypeSafe",
+    "group": "AI",
+    "description": "Connect with TypeSafe to use its AI models for decisions",
+    "help": "Create an API key in the TypeSafe console.",
+    "logo": "/images/integrations/typesafe.png",
+    "multiple": false,
+    "limits": {
+      "concurrent": 30,
+      "rpm": 1200,
+      "tpm": 15000000
+    }
+  },
+  {
+    "key": "Treg",
+    "name": "Treg",
+    "group": "Enrichment",
+    "description": "Connect with Treg to call many data providers' tools with one key",
+    "help": "Create a key in Treg under Team, API Keys, and copy it straight away: Treg shows it only once.",
+    "logo": "/images/integrations/treg.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "Deepline",
+    "name": "Deepline",
+    "group": "Enrichment",
+    "description": "Connect with Deepline to call many data providers' tools with one key",
+    "help": "Create an API key in Deepline under Settings.",
+    "logo": "/images/integrations/deepline.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "HTTP",
+    "name": "HTTP",
+    "group": "Actions",
+    "description": "Save an API's base URL and headers for HTTP request columns to call",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "Instantly",
+    "name": "Instantly",
+    "group": "Actions",
+    "description": "Connect with Instantly to add people to your campaigns",
+    "help": "Create a key in Instantly under Settings, Integrations, API keys. It needs the scopes to read campaigns and create leads.",
+    "logo": "/images/integrations/instantly.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10,
+      "rpm": 6000
+    }
+  },
+  {
+    "key": "Smartlead",
+    "name": "Smartlead",
+    "group": "Actions",
+    "description": "Connect with Smartlead to add people to your campaigns",
+    "help": "Copy your API key in Smartlead from Settings, under Smartlead API Key.",
+    "logo": "/images/integrations/smartlead.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 2,
+      "rpm": 60
+    }
+  },
+  {
+    "key": "HeyReach",
+    "name": "HeyReach",
+    "group": "Actions",
+    "description": "Connect with HeyReach to add people to your LinkedIn campaigns",
+    "help": "Get your API key in HeyReach from Integrations, under HeyReach API.",
+    "logo": "/images/integrations/heyreach.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "HubSpot",
+    "name": "HubSpot",
+    "group": "Actions",
+    "description": "Connect with HubSpot to create and update contacts in your CRM",
+    "help": "Create a legacy app in HubSpot under Development, Legacy apps, with the scopes to read and write contacts and lists. Copy its access token from the Auth tab.",
+    "token": "access token",
+    "logo": "/images/integrations/hubspot.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "Lemlist",
+    "name": "Lemlist",
+    "group": "Actions",
+    "description": "Connect with Lemlist to add people to your campaigns",
+    "help": "Generate an API key in Lemlist from Settings, under Integrations, and copy it straight away: Lemlist shows it only once.",
+    "logo": "/images/integrations/lemlist.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "PlusVibe",
+    "name": "PlusVibe",
+    "group": "Actions",
+    "description": "Connect with PlusVibe to add people to your campaigns",
+    "help": "Copy your API key in PlusVibe from Settings, under API access. It needs the Business plan.",
+    "logo": "/images/integrations/plusvibe.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "Findymail",
+    "name": "Findymail",
+    "group": "Enrichment",
+    "description": "Connect with Findymail to find people's work emails",
+    "help": "Create an API token in Findymail on its API page.",
+    "logo": "/images/integrations/findymail.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 25
+    }
+  },
+  {
+    "key": "Icypeas",
+    "name": "Icypeas",
+    "group": "Enrichment",
+    "description": "Connect with Icypeas to find people's phone numbers and LinkedIn profiles",
+    "help": "In Icypeas, open API at the bottom of the menu, turn on API access and copy the API key, not the secret.",
+    "logo": "/images/integrations/icypeas.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
+    "key": "Blitz",
+    "name": "Blitz",
+    "group": "Enrichment",
+    "description": "Connect with Blitz to find people's work emails from their LinkedIn profiles",
+    "help": "Copy an API key from your Blitz dashboard.",
+    "logo": "/images/integrations/blitz.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5,
+      "rpm": 300
+    }
+  },
+  {
+    "key": "NeverBounce",
+    "name": "NeverBounce",
+    "group": "Enrichment",
+    "description": "Connect with NeverBounce to verify email addresses",
+    "help": "Create a Custom Integration app in NeverBounce and copy the API key from its overview.",
+    "logo": "/images/integrations/neverbounce.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10
+    }
+  },
+  {
+    "key": "Bright Data",
+    "name": "Bright Data",
+    "group": "Enrichment",
+    "description": "Connect with Bright Data to scrape LinkedIn profiles and company pages",
+    "help": "Add an API key in Bright Data under Account settings, Users and API keys, and copy it straight away: Bright Data shows it only once.",
+    "logo": "/images/integrations/brightdata.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10
+    }
+  },
+  {
+    "key": "Serper",
+    "name": "Serper",
+    "group": "Enrichment",
+    "description": "Connect with Serper to search Google",
+    "help": "Copy your API key from your Serper dashboard.",
+    "logo": "/images/integrations/serper.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 20,
+      "rpm": 300
+    }
+  },
+  {
+    "key": "HarvestAPI",
+    "name": "HarvestAPI",
+    "group": "Enrichment",
+    "description": "Connect with HarvestAPI to enrich LinkedIn profiles and companies",
+    "help": "Create an API key in your HarvestAPI dashboard, under API keys.",
+    "logo": "/images/integrations/harvestapi.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10
+    }
+  },
+  {
+    "key": "LeadMagic",
+    "name": "LeadMagic",
+    "group": "Enrichment",
+    "description": "Connect with LeadMagic to find people's work emails and mobile numbers",
+    "help": "Create an API key in LeadMagic under Settings, API Keys.",
+    "logo": "/images/integrations/leadmagic.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5,
+      "rpm": 300
+    }
+  },
+  {
+    "key": "Prospeo",
+    "name": "Prospeo",
+    "group": "Enrichment",
+    "description": "Connect with Prospeo to find people's work emails and mobile numbers",
+    "help": "Copy your API key in Prospeo from the API page.",
+    "logo": "/images/integrations/prospeo.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5,
+      "rpm": 300
+    }
+  },
+  {
+    "key": "FullEnrich",
+    "name": "FullEnrich",
+    "group": "Enrichment",
+    "description": "Connect with FullEnrich to find people's emails and phone numbers",
+    "help": "Copy your API key in FullEnrich from the API page.",
+    "logo": "/images/integrations/fullenrich.svg",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5,
+      "rpm": 60
+    }
+  },
+  {
+    "key": "BetterContact",
+    "name": "BetterContact",
+    "group": "Enrichment",
+    "description": "Connect with BetterContact to find people's emails and phone numbers",
+    "help": "Copy your API key in BetterContact from its API settings.",
+    "logo": "/images/integrations/bettercontact.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 5,
+      "rpm": 100
+    }
+  },
+  {
+    "key": "BounceBan",
+    "name": "BounceBan",
+    "group": "Enrichment",
+    "description": "Connect with BounceBan to verify email addresses, catch-alls included",
+    "help": "Create an API key in BounceBan under API settings.",
+    "logo": "/images/integrations/bounceban.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10
+    }
+  },
+  {
+    "key": "MillionVerifier",
+    "name": "MillionVerifier",
+    "group": "Enrichment",
+    "description": "Connect with MillionVerifier to verify email addresses",
+    "help": "Copy your API key in MillionVerifier from the API page.",
+    "logo": "/images/integrations/millionverifier.png",
+    "multiple": true,
+    "limits": {
+      "concurrent": 10
+    }
+  }
+]

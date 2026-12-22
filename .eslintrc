@@ -1,0 +1,100 @@
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint", "unused-imports"],
+  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
+  "rules": {
+    "unused-imports/no-unused-imports": "error",
+    "unused-imports/no-unused-vars": [
+      "warn",
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/explicit-module-boundary-types": "warn",
+    "no-empty": "warn",
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "no-useless-catch": "warn",
+    "no-undef": "warn",
+    "no-useless-escape": "warn",
+    "no-fallthrough": "warn",
+    "no-case-declarations": "warn",
+    "no-control-regex": "off",
+    "@typescript-eslint/no-empty-object-type": "warn",
+    "@typescript-eslint/no-unsafe-function-type": "warn",
+    "@typescript-eslint/no-wrapper-object-types": "warn",
+    "@typescript-eslint/no-empty-function": "warn",
+    "@typescript-eslint/no-non-null-assertion": "warn",
+    "no-restricted-imports": ["error", "electron"]
+  },
+  // Each process imports across folders only what its runtime allows.
+  "overrides": [
+    {
+      // Electron only in main and the preload.
+      "files": ["src/main/**", "src/preload/**"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      // Main takes only types from the core, which runs in its own process.
+      "files": ["src/main/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          { "patterns": [{ "group": ["@/core"], "allowTypeImports": true }] }
+        ]
+      }
+    },
+    {
+      // The window takes only types from the core and the preload: values come through the port.
+      "files": ["src/renderer/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/core", "@/preload", "@/shared/entities"],
+                "allowTypeImports": true
+              },
+              { "group": ["@/main"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Shared code runs on both sides, so it imports from neither.
+      "files": ["src/shared/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          { "patterns": ["@/*", "!@/shared"] }
+        ]
+      }
+    },
+    {
+      // The core imports only itself and shared, and reads its settings from config, which main sets.
+      "files": ["src/core/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          { "patterns": ["@/*", "!@/core", "!@/shared"] }
+        ],
+        "no-restricted-properties": [
+          "error",
+          { "object": "process", "property": "env" }
+        ]
+      }
+    }
+  ],
+  "env": {
+    "node": true,
+    "browser": true,
+    "es6": true
+  }
+}
