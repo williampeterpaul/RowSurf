@@ -31,8 +31,8 @@ const start = async (
 
   child = utilityProcess.fork(path.join(__dirname, 'core.js'), [], {
     serviceName: 'RowSurf core',
-    // Warnings and errors go in the log. The rest, which can hold what a provider sent, only reaches the terminal.
-    stdio: ['ignore', 'inherit', 'pipe']
+    // Warnings and errors go in the log. The rest, which can hold what a provider sent, only reaches the terminal in dev: on Windows, the installed app has no output to inherit, and Electron crashes if it tries.
+    stdio: ['ignore', import.meta.env.DEV ? 'inherit' : 'ignore', 'pipe']
   });
 
   child.stderr?.on('data', (data) => log.write(String(data).trimEnd()));
