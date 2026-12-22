@@ -27,7 +27,10 @@ export const research: Runner = {
           web_search: openai.tools.webSearch({ searchContextSize: 'low' })
         } as ToolSet,
         steps: 4,
-        providerOptions: { openai: { reasoningEffort: 'low' } },
+        // OpenAI refuses to write summaries for an organization it hasn't verified.
+        providerOptions: {
+          openai: { reasoningEffort: 'low', reasoningSummary: null }
+        },
         onStepFinish: (step) => {
           for (const part of step.content) {
             if (part.type === 'tool-error')

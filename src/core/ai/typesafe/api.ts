@@ -40,7 +40,7 @@ class TypesafeApi extends Provider {
 
   query = async <Q extends Questions>(
     db: Database,
-    state: EntryType,
+    state: NonNullable<EntryType>,
     questions: Q,
     model = 'jev-1.13.0'
   ): Promise<SystemOneResult<Q>['answers']> => {
@@ -52,8 +52,8 @@ class TypesafeApi extends Provider {
       {
         key,
         meter: (result) => ({
-          inputTokens: result.usage.input_tokens,
-          outputTokens: result.usage.output_tokens
+          inputTokens: result.usage.input_tokens ?? undefined,
+          outputTokens: result.usage.output_tokens ?? undefined
         })
       }
     );

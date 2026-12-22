@@ -104,7 +104,12 @@ const writeCode = async (
     render(script.system(type)),
     script.schema,
     render(request),
-    { providerOptions: { openai: { reasoningEffort: 'low' } } }
+    {
+      // OpenAI refuses to write summaries for an organization it hasn't verified.
+      providerOptions: {
+        openai: { reasoningEffort: 'low', reasoningSummary: null }
+      }
+    }
   );
 
   return code

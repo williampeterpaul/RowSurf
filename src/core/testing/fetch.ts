@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 
-export const stubJson = (...bodies: unknown[]) => {
+export const stubJson = (...bodies: unknown[]): Mock => {
   const fn = vi.fn();
 
   for (const body of bodies)
