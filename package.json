@@ -2,7 +2,7 @@
   "name": "rowsurf",
   "productName": "RowSurf",
   "desktopName": "rowsurf.desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "main": "out/main/index.js",
   "private": true,
   "description": "The open GTM spreadsheet for your desktop",
