@@ -10,15 +10,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/williampeterpaul/RowSurf/releases/latest"><img src=".github/assets/download.svg" alt="Download RowSurf" width="260"></a><br>
+  For macOS, Windows and Linux
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: AGPL-3.0"></a>
 </p>
 
 <p align="center">
   <a href="#features">Features</a>
-  ·
-  <a href="#get-started">Get started</a>
-  ·
-  <a href="#your-data">Your data</a>
   ·
   <a href="https://www.rowsurf.com/slack">Join our Slack community</a>
 </p>
@@ -71,21 +72,32 @@ RowSurf is a spreadsheet whose columns can work out each row's value.
 
 ## Get started
 
-RowSurf runs on macOS, Windows and Linux. Until the first release, run it from source. You need [Node.js](https://nodejs.org) 22.12 or later.
+1. **[Download the latest release](https://github.com/williampeterpaul/RowSurf/releases/latest)** and install it. Under **Assets**, pick the file for your computer:
 
-1. Clone this repository, then in its folder run:
-
-   ```bash
-   npm ci
-   npm run dev
-   ```
+   | Computer                             | File                            |
+   | ------------------------------------ | ------------------------------- |
+   | Mac with Apple silicon (M1 or later) | `RowSurf-mac-arm64.dmg`         |
+   | Mac with an Intel processor          | `RowSurf-mac-x64.dmg`           |
+   | Windows                              | `RowSurf-win-x64.exe`           |
+   | Windows on Arm                       | `RowSurf-win-arm64.exe`         |
+   | Linux                                | `RowSurf-linux-x86_64.AppImage` |
+   | Linux on Arm                         | `RowSurf-linux-arm64.AppImage`  |
 
 2. Open **Integrations** and add a key for each provider you want to use.
 3. Import a file, then add a column, or ask the agent in the side panel to.
 
-To build the app itself, run `npm run dist:mac`, `npm run dist:win` or `npm run dist:linux`, which writes it to `dist/`.
-
 If you don't have Claude Code or Codex, the side panel offers to install it, with its maker's own installer.
+
+### Run it from source
+
+You need [Node.js](https://nodejs.org) 22.12 or later. Clone this repository, then in its folder run:
+
+```bash
+npm ci
+npm run dev
+```
+
+To build the app itself, run `npm run dist:mac`, `npm run dist:win` or `npm run dist:linux`, which writes it to `dist/`.
 
 ## Your data
 
