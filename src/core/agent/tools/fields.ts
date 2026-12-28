@@ -183,7 +183,12 @@ const run = defineTool({
       where
     });
 
-    return { id, queued: result.queued, group: group.fields(table) };
+    return {
+      id,
+      type: service.get(db, id, scope).type,
+      queued: result.queued,
+      group: group.fields(table)
+    };
   }
 });
 

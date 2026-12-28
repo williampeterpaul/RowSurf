@@ -9,6 +9,7 @@ import { config } from '@/core/config';
 import type { Database } from '@/core/database';
 
 import { BadRequest } from '@/core/errors';
+import { events } from '@/core/realtime';
 import { admin } from '@/core/testing/mocks';
 
 import { defineTool } from './tools/types';
@@ -104,7 +105,9 @@ describe('mcp', () => {
   });
 
   it('runs a tool in the caller’s scope', async () => {
-    execute.mockResolvedValue({ count: 0, things: [] });
+    execute.mockResolvedValue({ id: 'x', type: 'formula' });
+
+    const emit = vi.spyOn(events, 'emit');
 
     const result = await (
       await connect()
@@ -118,8 +121,12 @@ describe('mcp', () => {
     });
     expect(result.isError).toBe(false);
     expect(result.content).toEqual([
-      { type: 'text', text: '{"count":0,"things":[]}' }
+      { type: 'text', text: '{"id":"x","type":"formula"}' }
     ]);
+    expect(emit).toHaveBeenCalledWith(admin.workspace, {
+      topic: 'tool',
+      data: { tool: 'thing_list', type: 'formula' }
+    });
   });
 
   it('passes on what an API error says', async () => {

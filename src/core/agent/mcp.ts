@@ -16,6 +16,7 @@ import { workspace as table } from '@/shared/entities/workspace';
 import { render } from '@/core/ai/render';
 import { config } from '@/core/config';
 import { log } from '@/shared/log';
+import { publish } from '@/core/realtime';
 import type { Scope } from '@/core/scope';
 import { rowsurf } from '@/core/registries/ai/rowsurf';
 
@@ -48,8 +49,13 @@ const server = (db: Database, scope: Scope) => {
         try {
           const result = await tool.execute(db, scope, input);
 
+          publish(scope.workspace, 'tool', {
+            tool: tool.name,
+            type: result.type
+          });
+
           return {
-            content: [{ type: 'text', text: JSON.stringify(result ?? null) }],
+            content: [{ type: 'text', text: JSON.stringify(result) }],
             isError: false
           };
         } catch (error) {

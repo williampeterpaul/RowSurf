@@ -22,7 +22,7 @@ export interface Tool<S extends z.ZodObject = z.ZodObject> {
     db: Database,
     scope: Scope,
     input: z.output<S>
-  ): Promise<unknown> | unknown;
+  ): Promise<Record<string, unknown>> | Record<string, unknown>;
 }
 
 const confirm = z.boolean().optional().describe('true after the user agrees');

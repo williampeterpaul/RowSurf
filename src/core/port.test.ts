@@ -335,7 +335,7 @@ describe('connect', () => {
     publish('ws2', 'field');
 
     await vi.waitFor(() => expect(data(port, 1)).toHaveLength(1));
-    expect(data(port, 1)).toEqual(['table']);
+    expect(data(port, 1)).toEqual([{ topic: 'table' }]);
 
     port.send({ id: 1, method: 'subscription.stop' });
 
