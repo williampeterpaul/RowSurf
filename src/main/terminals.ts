@@ -7,7 +7,7 @@ import { validate } from 'uuid';
 import type { Agent, TerminalOptions } from '@/preload';
 
 import { core } from './core';
-import { handbook } from './handbook';
+import { instructions } from './instructions';
 import { shell } from './shell';
 
 /** What each agent takes ahead of a session's id to resume it. */
@@ -67,7 +67,7 @@ const start = (
   writeFileSync(path.join(cwd, '.mcp.json'), config);
   writeFileSync(path.join(cwd, '.agents', 'mcp_config.json'), config);
   writeFileSync(path.join(cwd, '.agents', 'hooks.json'), shell.hooks);
-  writeFileSync(path.join(cwd, 'AGENTS.md'), handbook);
+  writeFileSync(path.join(cwd, 'AGENTS.md'), instructions);
   // Claude Code reads AGENTS.md itself only since 2.1.277, and not when the user's home folder has a CLAUDE.md.
   writeFileSync(path.join(cwd, 'CLAUDE.md'), '@AGENTS.md');
 

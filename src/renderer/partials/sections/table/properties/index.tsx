@@ -13,26 +13,28 @@ import {
   UnstyledButton
 } from '@mantine/core';
 import type { Rectangle } from '@glideapps/glide-data-grid';
-import { IconChevronRight, IconSearch } from '@tabler/icons-react';
+import { IconChevronRight, IconSearch, IconTable } from '@tabler/icons-react';
 import { useMutation } from '@tanstack/react-query';
 import clsx from 'clsx';
+import { useLocation } from 'wouter';
 
 import type { Metadata, Scalar, Value } from '@/shared/entities/cell';
 import type Field from '@/shared/entities/field';
 import type Item from '@/shared/entities/item';
-import type { Property } from '@/shared/fields/controls';
+import { properties, type Property } from '@/shared/fields/controls';
 import Area from '@/renderer/components/area';
 import CopyButton from '@/renderer/components/copy-button';
+import ToolbarButton from '@/renderer/components/toolbar-button';
 import { FieldsContext } from '@/renderer/context/fields';
 import { RowsContext } from '@/renderer/context/rows';
 import { WorkspacesContext } from '@/renderer/context/workspaces';
-import { trpc } from '@/renderer/trpc';
+import { queryClient, trpc } from '@/renderer/trpc';
 import { prompt } from '@/shared/fields/prompt';
 import { partition } from '@/shared/util';
 
 import { PropertyEntry } from './entry';
 
-/** A cell's properties, opened from it where it is in the window: searched, copied, or added as columns of their own. */
+/** A cell's properties, opened from it where it is in the window: searched, copied, added as columns of their own, or opened as a table with every other row's. */
 export const Properties: FunctionComponent<{
   field: Field;
   value: Value;
@@ -43,9 +45,18 @@ export const Properties: FunctionComponent<{
   const workspaces = useContext(WorkspacesContext);
   const fields = useContext(FieldsContext);
   const rows = useContext(RowsContext);
+  const [, navigate] = useLocation();
 
   const createField = useMutation(trpc.field.create.mutationOptions());
   const removeField = useMutation(trpc.field.remove.mutationOptions());
+  const extractTable = useMutation(
+    trpc.table.extract.mutationOptions({
+      onSuccess: async ({ id }) => {
+        await queryClient.invalidateQueries(trpc.table.pathFilter());
+        navigate(`/tables/${id}`);
+      }
+    })
+  );
 
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -53,22 +64,9 @@ export const Properties: FunctionComponent<{
   const [metadata, setMetadata] = useState<Metadata | null>(null);
 
   const result = (value ?? {}) as Record<string, Scalar>;
-  const properties: Property[] =
-    field.control === 'object'
-      ? ((field.metadata.properties ?? []) as Property[])
-      : Object.keys(result).map((key) => ({
-          id: key,
-          name: key,
-          control:
-            typeof result[key] === 'number'
-              ? 'number'
-              : typeof result[key] === 'boolean'
-              ? 'boolean'
-              : 'text'
-        }));
   const query = search.trim().toLowerCase();
   const [propertiesPresent, propertiesEmpty] = partition(
-    properties.filter(({ id, name }) =>
+    properties(field, value).filter(({ id, name }) =>
       `${name} ${prompt.format(result[id])}`.toLowerCase().includes(query)
     ),
     ({ id }) => prompt.format(result[id]) !== ''
@@ -236,6 +234,19 @@ export const Properties: FunctionComponent<{
             </Stack>
           )}
         </ScrollArea.Autosize>
+        <ToolbarButton
+          fullWidth
+          justify='flex-start'
+          mt={4}
+          px='xs'
+          leftSection={<IconTable size={14} />}
+          loading={extractTable.isPending}
+          onClick={() =>
+            extractTable.mutate({ workspace: workspaces.id, id: field.id })
+          }
+        >
+          Open as table
+        </ToolbarButton>
       </Popover.Dropdown>
     </Popover>
   );

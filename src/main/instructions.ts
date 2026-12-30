@@ -1,5 +1,5 @@
 /** What each agent is told of RowSurf, as the AGENTS.md of the folder it starts in. */
-export const handbook = `# RowSurf
+export const instructions = `# RowSurf
 
 You're in a terminal in RowSurf's side panel, beside the table the user has open. RowSurf is a spreadsheet on the user's computer whose columns can work out each row's value: AI research on the web, AI classification and writing, formulas, and calls to the APIs the user has keys for, paced to their rate limits. The rowsurf MCP server's tools read and change its tables, and the user sees each change there as it's made.
 

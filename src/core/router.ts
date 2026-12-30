@@ -71,6 +71,11 @@ export const router = createRouter({
       .mutation(({ ctx, input }) =>
         tables.duplicate(ctx.db, input.id, ctx.scope)
       ),
+    extract: workspaceProcedure
+      .input(z.object({ id: ref.column }))
+      .mutation(({ ctx, input }) =>
+        tables.extract(ctx.db, input.id, ctx.scope)
+      ),
     update: workspaceProcedure
       .input(tables.schemas.update)
       .mutation(({ ctx, input }) => tables.update(ctx.db, ctx.scope, input)),

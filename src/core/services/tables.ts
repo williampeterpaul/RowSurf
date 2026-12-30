@@ -4,10 +4,13 @@ import { z } from 'zod';
 
 import type { Database } from '@/core/database';
 import { group } from '@/shared/jobs';
-import { pick } from '@/shared/util';
-import { field } from '@/shared/entities/field';
+import { filterNullish, pick } from '@/shared/util';
+import type { Scalar } from '@/shared/entities/cell';
+import { field, type default as Field } from '@/shared/entities/field';
 import { folder, type default as Folder } from '@/shared/entities/folder';
 import { table, type default as Table } from '@/shared/entities/table';
+import { properties } from '@/shared/fields/controls';
+import { types } from '@/shared/fields/types';
 import { page, ref } from '@/shared/schema';
 import { NotFound } from '@/core/errors';
 import { scripts } from '@/core/fields/script';
@@ -171,6 +174,72 @@ const duplicate = (db: Database, id: Table['id'], scope: Scope): Table => {
   return entity;
 };
 
+/** Makes a table of a column's objects: each on the row it came from, with a Manual column for each property. */
+const extract = (db: Database, id: Field['id'], scope: Scope): Table => {
+  const source = db.select().from(field).where(eq(field.id, id)).get()!;
+  const origin = get(db, source.tableId, scope);
+  const entries = rows.values(db, source).filter(({ value }) => value !== null);
+  // A json column's rows can each hold other keys, and the table has them all.
+  const merged = entries.reduce(
+    (result, { value }) =>
+      Object.assign(result, filterNullish(value as Record<string, Scalar>)),
+    {}
+  );
+  const columns = properties(source, merged).map((property) => ({
+    ...property,
+    id: v7(),
+    metadata: { property: property.id, options: property.options }
+  }));
+
+  const entity = db.transaction((tx) => {
+    const row = tx
+      .insert(table)
+      .values({
+        ...pick(origin, 'position', 'folderId', 'workspaceId'),
+        name: source.name
+      })
+      .returning()
+      .get();
+
+    tx.insert(field)
+      .values(
+        columns.map(({ options, ...column }, position) => ({
+          ...column,
+          type: 'static' as const,
+          metadata: { options },
+          position,
+          workspaceId: scope.workspace,
+          tableId: row.id
+        }))
+      )
+      .run();
+    rows.sync(tx, row.id);
+    rows.add(
+      tx,
+      scope.workspace,
+      row.id,
+      entries.map(({ item }) => item),
+      Object.fromEntries(
+        entries.map(({ item, value }) => [
+          item,
+          Object.fromEntries(
+            columns.map((column) => [
+              column.id,
+              types.property.compute.cell(column, value)
+            ])
+          )
+        ])
+      )
+    );
+
+    return row;
+  });
+
+  publish(scope.workspace, 'table');
+
+  return entity;
+};
+
 const update = (db: Database, scope: Scope, { id, ...data }: Update): Table => {
   const ids = data.auto;
   const auto = ids
@@ -233,6 +302,7 @@ const service = {
   get,
   create,
   duplicate,
+  extract,
   update,
   remove
 };

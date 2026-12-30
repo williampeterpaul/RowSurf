@@ -21,6 +21,7 @@ import {
 import { field as fieldEntity } from '@/shared/entities/field';
 import { item as itemTable } from '@/shared/entities/item';
 import { table as tableEntity } from '@/shared/entities/table';
+import { id } from '@/shared/testing/id';
 
 import fieldsService from './fields';
 import rowsService from './rows';
@@ -131,6 +132,57 @@ describe('tables', () => {
     // Its code was written for these descriptions, so saving it asks for none.
     await fieldsService.update(db, scope, { id: fitCopy.id, name: 'Match' });
     expect(mock).toHaveBeenCalledTimes(1);
+  });
+
+  it("makes tables of an object and a json column, each object on its row and with every row's keys", () => {
+    const { leads } = setup();
+    const [ada, bob] = addItems(db, leads.id, 3);
+    const base = { workspaceId: 'w1', tableId: leads.id };
+    const options = ['Seed', 'Series A'];
+    const [funding, response] = db
+      .insert(fieldEntity)
+      .values([
+        {
+          ...base,
+          name: 'Funding',
+          type: 'research',
+          control: 'object',
+          metadata: {
+            properties: [
+              { id: id(1), name: 'Round', control: 'select', options },
+              { id: id(2), name: 'Raised', control: 'number' }
+            ]
+          }
+        },
+        { ...base, name: 'Response', type: 'action_http', control: 'json' }
+      ])
+      .returning()
+      .all();
+
+    rows.sync(db, leads.id);
+    setCells(db, leads, [ada], {
+      [funding.id]: { [id(1)]: 'Seed', [id(2)]: 2 },
+      [response.id]: { city: 'Rome', size: 10 }
+    });
+    setCells(db, leads, [bob], {
+      [funding.id]: { [id(1)]: null, [id(2)]: 5 },
+      [response.id]: { size: null, site: 'bob.co' }
+    });
+
+    const read = (column: string) =>
+      fields
+        .columns(db, service.extract(db, column, scope).id)
+        .map((entry) => [entry.name, entry.metadata, fieldValues(db, entry)]);
+
+    expect(read(funding.id)).toEqual([
+      ['Round', { options }, { [ada]: 'Seed', [bob]: null }],
+      ['Raised', {}, { [ada]: 2, [bob]: 5 }]
+    ]);
+    expect(read(response.id)).toEqual([
+      ['city', {}, { [ada]: 'Rome', [bob]: null }],
+      ['size', {}, { [ada]: 10, [bob]: null }],
+      ['site', {}, { [ada]: null, [bob]: 'bob.co' }]
+    ]);
   });
 
   it("touches nothing of another workspace's", () => {

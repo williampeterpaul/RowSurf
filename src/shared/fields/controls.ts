@@ -146,3 +146,21 @@ export const controls: Record<Field['control'], Control> = {
     schema: () => z.record(z.string(), z.unknown())
   }
 };
+
+/** What an object or json field's value holds: the properties the field was given, or the value's keys. */
+export const properties = (
+  { control, metadata }: Pick<Field, 'control' | 'metadata'>,
+  value: Value
+): Property[] =>
+  control === 'object'
+    ? (metadata.properties as Property[])
+    : Object.entries(value ?? {}).map(([key, entry]) => ({
+        id: key,
+        name: key,
+        control:
+          typeof entry === 'number'
+            ? 'number'
+            : typeof entry === 'boolean'
+            ? 'boolean'
+            : 'text'
+      }));
