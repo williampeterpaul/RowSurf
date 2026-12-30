@@ -1,9 +1,7 @@
 import { FunctionComponent } from 'react';
 import { Group, Input, Select, Stack, Switch, Tooltip } from '@mantine/core';
-import { useQuery } from '@tanstack/react-query';
 
 import { parseJSON, unflatten } from '@/shared/util';
-import { trpc } from '@/renderer/trpc';
 import {
   form,
   isQuery,
@@ -11,7 +9,6 @@ import {
   type Http,
   type Method
 } from '@/shared/actions/http/schema';
-import { token } from '@/shared/fields/prompt';
 import type { EditorProps } from '@/renderer/components/fields/controls';
 
 import { Template } from '../template';
@@ -30,10 +27,7 @@ export const HttpEditor: FunctionComponent<EditorProps<Http>> = ({
   errors = {},
   onChange
 }) => {
-  const list = useQuery(trpc.integration.list.queryOptions());
-
   const method = metadata.method ?? 'POST';
-  const path = metadata.path ?? '';
   const format = metadata.format ?? 'form';
   const content = metadata.content ?? [];
   const body = metadata.body ?? '';
@@ -48,19 +42,12 @@ export const HttpEditor: FunctionComponent<EditorProps<Http>> = ({
     parseJSON<unknown>(body.trim() || '{}', null)
   ).data;
   const locked = format === 'json' && !pairs;
-  const connection = list.data?.find(({ id }) => id === metadata.integration);
-  const names = new Map(
-    columns.map(({ id, name }) => [token.field(id), `{{${name}}}`])
-  );
 
   return (
     <Stack gap='xs'>
       <AccountSelect
         provider='HTTP'
-        label='Connection'
-        placeholder='Select a connection'
-        item='Connect new API'
-        button='Connect an HTTP API'
+        button='Connect an HTTP account'
         value={metadata.integration}
         error={errors.integration}
         onChange={(id) => onChange({ integration: id })}
@@ -79,17 +66,9 @@ export const HttpEditor: FunctionComponent<EditorProps<Http>> = ({
           autoFocus
           label='Path'
           placeholder='/v1/companies/{{Domain}}'
-          description={
-            connection?.endpoint &&
-            `${connection.endpoint.replace(/\/+$/, '')}/${path
-              .trim()
-              .replace(/^\/+/, '')
-              .replace(token.pattern, (match) => names.get(match) ?? match)}`
-          }
-          inputWrapperOrder={['label', 'input', 'description', 'error']}
           error={errors.path}
           minRows={1}
-          value={path}
+          value={metadata.path ?? ''}
           onChange={(path) => onChange({ path })}
           onKeyDown={(e) => {
             if (e.key === 'Enter') e.preventDefault();

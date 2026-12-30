@@ -29,6 +29,8 @@ const schema = z.object({
 });
 
 const HttpConnector: FunctionComponent<ConnectorProps> = (props) => {
+  const entry = seed.find(({ key }) => key === provider)!;
+
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: {
@@ -36,9 +38,7 @@ const HttpConnector: FunctionComponent<ConnectorProps> = (props) => {
       name: props.integration?.name ?? '',
       endpoint: props.integration?.endpoint ?? '',
       headers: [] as Header[],
-      limits:
-        props.integration?.limits ??
-        seed.find(({ key }) => key === provider)!.limits
+      limits: props.integration?.limits ?? entry.limits
     },
     validate: schemaResolver(schema, { sync: true }),
     transformValues: ({ limits, ...values }) => ({
@@ -61,13 +61,7 @@ const HttpConnector: FunctionComponent<ConnectorProps> = (props) => {
         key={form.key('endpoint')}
         {...form.getInputProps('endpoint')}
       />
-      <Input.Wrapper
-        label='Headers'
-        description={
-          props.integration &&
-          'Leave empty to keep the saved headers. A new site clears them.'
-        }
-      >
+      <Input.Wrapper label='Headers'>
         <TextPairs
           pairs={form.getValues().headers}
           errors={form.errors as Record<string, string>}
@@ -77,8 +71,9 @@ const HttpConnector: FunctionComponent<ConnectorProps> = (props) => {
         />
       </Input.Wrapper>
       <Text size='xs' c='dimmed'>
-        HTTP request columns call paths under this base URL with these headers.
-        Put an API key in a header, such as Authorization.
+        {props.integration
+          ? 'Headers left empty stay as saved, unless the site changes.'
+          : entry.help}
       </Text>
       <Group grow gap='xs' align='flex-start'>
         <NumberInput

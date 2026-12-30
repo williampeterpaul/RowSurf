@@ -19,7 +19,7 @@ import { token } from '@/shared/fields/prompt';
 import { filterOptions, useColumnOptions } from './options';
 
 type Props = Pick<EditorProps, 'columns'> &
-  Pick<TextareaProps, 'description' | 'inputWrapperOrder' | 'onKeyDown'> & {
+  Pick<TextareaProps, 'onKeyDown'> & {
     value: string;
     onChange: (value: string) => void;
     label?: string;
@@ -63,8 +63,6 @@ export const Template: FunctionComponent<Props> = ({
   value,
   onChange,
   label,
-  description,
-  inputWrapperOrder,
   error,
   placeholder,
   autoFocus,
@@ -147,8 +145,6 @@ export const Template: FunctionComponent<Props> = ({
           data-autofocus={autoFocus || undefined}
           autosize
           label={label}
-          description={description}
-          inputWrapperOrder={inputWrapperOrder}
           error={error}
           className={className}
           minRows={minRows}

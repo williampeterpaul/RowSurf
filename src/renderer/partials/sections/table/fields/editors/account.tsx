@@ -11,9 +11,6 @@ type Props = {
   provider: string;
   value?: string;
   error?: string;
-  label?: string;
-  placeholder?: string;
-  item?: string;
   button: string;
   onChange: (id: string) => void;
 };
@@ -23,9 +20,6 @@ export const AccountSelect: FunctionComponent<Props> = ({
   provider,
   value,
   error,
-  label = 'Account',
-  placeholder = 'Select an account',
-  item = 'Connect new account',
   button,
   onChange
 }) => {
@@ -46,12 +40,12 @@ export const AccountSelect: FunctionComponent<Props> = ({
     integrations.connect(provider, ({ id }) => onChange(id));
 
   return (
-    <Input.Wrapper label={label} error={error}>
+    <Input.Wrapper label='Account' error={error}>
       {accounts.length ? (
         <Group gap={4} wrap='nowrap'>
           <Select
             className='flex-1'
-            placeholder={placeholder}
+            placeholder='Select an account'
             error={!!error}
             data={accounts.map(({ id, name }) => ({ value: id, label: name }))}
             value={value ?? null}
@@ -59,7 +53,7 @@ export const AccountSelect: FunctionComponent<Props> = ({
           />
           <RowMenu width={200} withinPortal={false}>
             <Menu.Item leftSection={<IconPlus size={14} />} onClick={connect}>
-              {item}
+              Connect new account
             </Menu.Item>
           </RowMenu>
         </Group>

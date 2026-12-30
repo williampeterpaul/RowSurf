@@ -67,7 +67,8 @@
     "key": "HTTP",
     "name": "HTTP",
     "group": "Actions",
-    "description": "Save an API's base URL and headers for HTTP request columns to call",
+    "description": "Connect with HTTP to call any API",
+    "help": "Put an API key in a header, such as Authorization.",
     "multiple": true,
     "limits": {
       "concurrent": 5

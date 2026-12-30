@@ -61,7 +61,7 @@ export const http = z
   .object({
     integration: uuid(
       'The HTTP connection it calls, by its ID from integration_list',
-      'Select a connection'
+      'Select an HTTP account'
     ),
     method: z
       .enum(methods)
