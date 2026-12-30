@@ -5,8 +5,10 @@ import type { Agent } from '@/preload';
 type Shell = {
   /** Each agent's own installer. Codex's would end by offering to start Codex, without RowSurf's server. */
   installers: Record<Agent, string>;
-  /** What each agent opens with. Claude Code would look for its Chrome extension in the browsers' folders, which macOS blocks with a warning that names RowSurf. Codex takes the MCP server as flags, since it reads a folder's own config only once the folder is trusted. */
+  /** What each agent opens with. Claude Code would ask before it uses the folder's MCP server, and look for its Chrome extension in the browsers' folders, which macOS blocks with a warning that names RowSurf. Codex takes the MCP server as flags, since it reads a folder's own config only once the folder is trusted. Antigravity's settings can have it join a server that terminals share, which outlives the tab. */
   commands: Record<Agent, string>;
+  /** Antigravity's hooks, which it takes only from a file. Its SessionStart leaves out a session that's resumed, so the hook runs as each turn ends too. */
+  hooks: string;
   /** Runs an agent in the user's shell, asking to install it first if it's missing, and leaves the shell open after it. */
   open: (
     agent: Agent,
@@ -36,12 +38,15 @@ const unix: Shell = {
   installers: {
     claude: 'curl -fsSL https://claude.ai/install.sh | bash',
     codex:
-      'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
+      'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh',
+    agy: 'curl -fsSL https://antigravity.google/cli/install.sh | bash'
   },
   commands: {
-    claude: `claude --no-chrome --settings '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":${hook}}]}]}}'`,
-    codex: `codex -c "mcp_servers.rowsurf.url=$ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type="command",command=${hook}}]}]'`
+    claude: `claude --no-chrome --settings '{"enabledMcpjsonServers":["rowsurf"],"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":${hook}}]}]}}'`,
+    codex: `codex -c "mcp_servers.rowsurf.url=$ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type="command",command=${hook}}]}]'`,
+    agy: 'agy --no-server'
   },
+  hooks: `{"rowsurf":{"SessionStart":[{"command":${hook}}],"Stop":[{"command":${hook}}]}}`,
   open: (agent, args) => {
     const user = os.userInfo();
     const file = user.shell ?? '/bin/zsh';
@@ -81,21 +86,24 @@ const hookWindows =
 /**
  * Windows PowerShell, which every Windows has. It splits a program's argument at a space inside double quotes, and drops
  * the quotes unless they're escaped, so Claude Code's JSON has no spaces and Codex's TOML has single quotes. Claude Code
- * runs its hook in PowerShell, and Codex in cmd.
+ * runs its hook in PowerShell, and the others in cmd.
  */
 const windows: Shell = {
   installers: {
     claude: 'irm https://claude.ai/install.ps1 | iex',
     codex:
-      '$env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex'
+      '$env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex',
+    agy: 'irm https://antigravity.google/cli/install.ps1 | iex'
   },
   commands: {
-    claude: `claude --no-chrome --settings '${`{"hooks":{"SessionStart":[{"hooks":[{"type":"command","shell":"powershell","command":"${hookWindows}"}]}]}}`.replaceAll(
+    claude: `claude --no-chrome --settings '${`{"enabledMcpjsonServers":["rowsurf"],"hooks":{"SessionStart":[{"hooks":[{"type":"command","shell":"powershell","command":"${hookWindows}"}]}]}}`.replaceAll(
       '"',
       '\\"'
     )}'`,
-    codex: `codex -c "mcp_servers.rowsurf.url=$env:ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type=''command'',command=''powershell -NoProfile -Command ${hookWindows}''}]}]'`
+    codex: `codex -c "mcp_servers.rowsurf.url=$env:ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type=''command'',command=''powershell -NoProfile -Command ${hookWindows}''}]}]'`,
+    agy: 'agy --no-server'
   },
+  hooks: `{"rowsurf":{"SessionStart":[{"command":"powershell -NoProfile -Command ${hookWindows}"}],"Stop":[{"command":"powershell -NoProfile -Command ${hookWindows}"}]}}`,
   open: (agent, args) => ({
     file: 'powershell.exe',
     args: [
@@ -107,7 +115,7 @@ const windows: Shell = {
       '-Command',
       [
         // Where the installers put the agents, which Windows adds to Path only for apps opened later.
-        '$env:Path += ";$HOME\\.local\\bin;$env:LOCALAPPDATA\\Programs\\OpenAI\\Codex\\bin"',
+        '$env:Path += ";$HOME\\.local\\bin;$env:LOCALAPPDATA\\Programs\\OpenAI\\Codex\\bin;$env:LOCALAPPDATA\\agy\\bin"',
         `if (!(Get-Command ${agent} -ErrorAction Ignore)) { if ((Read-Host '${agent} is not installed. Install it now? It can take a few minutes. [y/N]') -notlike 'y*') { return }; powershell -NoProfile -Command '${windows.installers[agent]}' }`,
         `${windows.commands[agent]} ${args}`
       ].join('; ')

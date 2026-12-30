@@ -10,16 +10,19 @@ import { core } from './core';
 import { shell } from './shell';
 
 /** What each agent takes ahead of a session's id to resume it. */
-const resume = { claude: '--resume', codex: 'resume' };
+const resume = { claude: '--resume', codex: 'resume', agy: '--conversation' };
 
-/** The arguments that resume the tab's last session, or none for a new tab or a session without a transcript, which neither agent can resume. */
+/** The arguments that resume the tab's last session, or none for a new tab or a session without a transcript, which no agent can resume. */
 const session = (agent: Agent, file: string) => {
   try {
     const entity = JSON.parse(readFileSync(file, 'utf8'));
+    // Antigravity's hook runs for its subagents too, whose root is the tab's own session.
+    const id = agent === 'agy' ? entity.rootConversationId : entity.session_id;
 
     // The ID goes into the shell's command as it is, so it has to be one.
-    return validate(entity.session_id) && existsSync(entity.transcript_path)
-      ? `${resume[agent]} ${entity.session_id}`
+    return validate(id) &&
+      existsSync(entity.transcript_path ?? entity.transcriptPath)
+      ? `${resume[agent]} ${id}`
       : '';
   } catch {
     return '';
@@ -38,7 +41,7 @@ const stop = (id: string) => {
   entity?.kill();
 };
 
-/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace. */
+/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace, and whose .agents connects Antigravity. */
 const start = (
   sender: WebContents,
   id: string,
@@ -46,26 +49,23 @@ const start = (
 ) => {
   const cwd = path.join(app.getPath('userData'), 'Agents');
   const file = path.join(cwd, 'sessions', workspace, `${id}.json`);
+  const url = `${core.mcp.url}/${workspace}`;
   const program = shell.open(agent, session(agent, file));
-
-  mkdirSync(path.join(cwd, '.claude'), { recursive: true });
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(
-    path.join(cwd, '.mcp.json'),
-    JSON.stringify({
-      mcpServers: {
-        rowsurf: {
-          type: 'http',
-          url: '${ROWSURF_MCP_URL}',
-          headers: { Authorization: 'Bearer ${ROWSURF_MCP_TOKEN}' }
-        }
+  const config = JSON.stringify({
+    mcpServers: {
+      rowsurf: {
+        type: 'http',
+        url,
+        headers: { Authorization: `Bearer ${core.mcp.token}` }
       }
-    })
-  );
-  writeFileSync(
-    path.join(cwd, '.claude', 'settings.json'),
-    JSON.stringify({ enabledMcpjsonServers: ['rowsurf'] })
-  );
+    }
+  });
+
+  mkdirSync(path.join(cwd, '.agents'), { recursive: true });
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(path.join(cwd, '.mcp.json'), config);
+  writeFileSync(path.join(cwd, '.agents', 'mcp_config.json'), config);
+  writeFileSync(path.join(cwd, '.agents', 'hooks.json'), shell.hooks);
 
   stop(id);
 
@@ -77,7 +77,7 @@ const start = (
     env: {
       ...program.env,
       COLORTERM: 'truecolor',
-      ROWSURF_MCP_URL: `${core.mcp.url}/${workspace}`,
+      ROWSURF_MCP_URL: url,
       ROWSURF_MCP_TOKEN: core.mcp.token,
       ROWSURF_SESSION: file
     },

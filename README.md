@@ -62,7 +62,7 @@ RowSurf is a spreadsheet whose columns can work out each row's value.
 | **Enrich**   | Finds or verifies emails, phone numbers, people and companies with a data provider        | The provider's key                                       |
 | **Send**     | Adds the row to HubSpot or an outreach campaign, or sends it to a webhook or any HTTP API | The service's key, if it has one                         |
 
-- **Work with an agent.** The side panel opens your own Claude Code or Codex, already connected to your tables. It can add columns, run them and read what they find.
+- **Work with an agent.** The side panel opens your own Claude Code, Codex or Antigravity, already connected to your tables. It can add columns, run them and read what they find.
 - **Work with big tables.** Scrolling, searching and sorting stay quick at 100,000 rows.
 - **Bring your own data.** Import CSV and XLSX files, and export to CSV.
 - **Stay within limits.** Runs keep to each provider's rate limits.
@@ -83,7 +83,7 @@ RowSurf is a spreadsheet whose columns can work out each row's value.
 2. Open **Integrations** and add a key for each provider you want to use.
 3. Import a file, then add a column, or ask the agent in the side panel to.
 
-If you don't have Claude Code or Codex, the side panel offers to install it, with its maker's own installer.
+If you don't have Claude Code, Codex or Antigravity, the side panel offers to install it, with its maker's own installer.
 
 ### Run it from source
 

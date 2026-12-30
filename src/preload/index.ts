@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
 
-export type Agent = 'claude' | 'codex';
+export type Agent = 'claude' | 'codex' | 'agy';
 export type TerminalOptions = {
   agent: Agent;
   workspace: string;

@@ -22,6 +22,6 @@ These parts of the app matter most:
 
 ## What isn't a vulnerability
 
-- The agent panel runs Claude Code or Codex in your own shell with your own permissions, as they'd run in a terminal. That is by design, and so is running the agent's own installer when it's missing and you agree to it.
+- The agent panel runs Claude Code, Codex or Antigravity in your own shell with your own permissions, as they'd run in a terminal. That is by design, and so is running the agent's own installer when it's missing and you agree to it.
 - Anything that needs someone to already control your user account.
 - A problem in a dependency that RowSurf's use of it doesn't expose. Report it to that project.

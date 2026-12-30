@@ -8,7 +8,7 @@ The fonts are [Inter](https://github.com/rsms/inter) and [Plus Jakarta Sans](htt
 
 ## Agent icons
 
-The Claude and Codex marks in `src/renderer/components/brand/agent.tsx` are drawn from [LobeHub's icons](https://github.com/lobehub/lobe-icons), under the MIT License:
+The Claude, Codex and Antigravity marks in `src/renderer/components/brand/agent.tsx` are drawn from [LobeHub's icons](https://github.com/lobehub/lobe-icons), under the MIT License:
 
 > Copyright (c) 2023 LobeHub
 >
