@@ -1,4 +1,4 @@
-import { FunctionComponent, useContext } from 'react';
+import { FunctionComponent, useContext, useEffect } from 'react';
 import { Button, Group, Input, Menu, Select } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
@@ -36,6 +36,10 @@ export const AccountSelect: FunctionComponent<Props> = ({
   const accounts = (list.data ?? []).filter(
     (integration) => integration.provider === provider
   );
+
+  useEffect(() => {
+    if (!value && accounts.length === 1) onChange(accounts[0].id);
+  }, [accounts.length]);
 
   // An account connected from here is the one picked.
   const connect = () =>
