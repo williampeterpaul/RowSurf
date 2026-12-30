@@ -55,7 +55,7 @@ import { FieldMenu } from '@/renderer/partials/sections/table/fields/menu';
 import Import, { useImport } from '@/renderer/partials/sections/table/import';
 import { Properties } from '@/renderer/partials/sections/table/properties';
 import Selection from '@/renderer/partials/sections/table/selection';
-import { trpc } from '@/renderer/trpc';
+import { client, trpc } from '@/renderer/trpc';
 import { clipboard } from '@/shared/fields/clipboard';
 import { prompt } from '@/shared/fields/prompt';
 import { types } from '@/shared/fields/types';
@@ -254,6 +254,11 @@ const RowsGrid: FunctionComponent<Props> = ({
     setCurrent(undefined);
     editor.current?.scrollTo(0, 0, 'vertical');
   }, [filterKey]);
+
+  // The agents beside the grid can ask which rows are picked.
+  useEffect(() => {
+    client.row.select.mutate({ items: [...selection] }).catch(console.error);
+  }, [selection]);
 
   // A row whose values changed is drawn again where it shows, and at most every 250 ms for screen readers; rows picked are ticked as they arrive.
   useEffect(

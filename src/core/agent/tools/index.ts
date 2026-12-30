@@ -10,8 +10,10 @@ import routes from './routes';
 import rows from './rows';
 import tables from './tables';
 import views from './views';
+import window from './window';
 
 export const tools = [
+  ...window,
   ...context,
   ...jobs,
   ...tables,

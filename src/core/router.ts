@@ -25,6 +25,7 @@ import { subscriptions } from '@/core/subscriptions';
 import { createRouter, procedure, workspaceProcedure } from '@/core/trpc';
 import { mapError } from '@/core/vendors/account';
 import { registry } from '@/core/vendors/registry';
+import { window } from '@/core/window';
 import { cell } from '@/shared/entities/cell';
 import type Integration from '@/shared/entities/integration';
 import { columnsExport } from '@/shared/export/columns';
@@ -81,9 +82,11 @@ export const router = createRouter({
   row: createRouter({
     ids: workspaceProcedure
       .input(z.object({ filters: toolbar.rows, early: z.boolean() }))
-      .subscription(({ ctx, input, signal }) =>
-        subscriptions.rows(ctx, input, signal)
-      ),
+      .subscription(({ ctx, input, signal }) => {
+        window.filters.set(ctx.scope.workspace, input.filters);
+
+        return subscriptions.rows(ctx, input, signal);
+      }),
     read: workspaceProcedure
       .input(z.object({ table: ref.table, ids: z.array(z.number().int()) }))
       .query(({ ctx, input }) => {
@@ -103,6 +106,11 @@ export const router = createRouter({
       .input(z.object({ items: z.array(ref.row) }))
       .mutation(({ ctx, input }) => {
         input.items.forEach((item) => ctx.items.delete(item));
+      }),
+    select: procedure
+      .input(z.object({ items: z.array(ref.row) }))
+      .mutation(({ input }) => {
+        window.items = input.items;
       }),
     create: workspaceProcedure
       .input(rows.schemas.create)

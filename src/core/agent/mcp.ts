@@ -13,24 +13,17 @@ import { StatusCodes, getReasonPhrase } from 'http-status-codes';
 
 import type { Database } from '@/core/database';
 import { workspace as table } from '@/shared/entities/workspace';
-import { render } from '@/core/ai/render';
 import { config } from '@/core/config';
 import { log } from '@/shared/log';
 import { publish } from '@/core/realtime';
 import type { Scope } from '@/core/scope';
-import { rowsurf } from '@/core/registries/ai/rowsurf';
 
 import { tools } from './tools';
 
 const hostnames = ['127.0.0.1', 'localhost'];
 
-const instructions = render(rowsurf);
-
 const server = (db: Database, scope: Scope) => {
-  const mcp = new McpServer(
-    { name: 'rowsurf', version: '1.0.0' },
-    { instructions }
-  );
+  const mcp = new McpServer({ name: 'rowsurf', version: '1.0.0' });
 
   for (const tool of tools)
     mcp.registerTool(

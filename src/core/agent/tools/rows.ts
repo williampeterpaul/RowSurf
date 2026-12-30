@@ -14,7 +14,7 @@ import type Field from '@/shared/entities/field';
 import type { Row } from '@/shared/entities/row';
 import { defineTool } from './types';
 
-const summary = (row: Row, columns: Field[]) => ({
+export const summary = (row: Row, columns: Field[]) => ({
   id: row.item.id,
   added: row.createdAt,
   cells: Object.fromEntries(

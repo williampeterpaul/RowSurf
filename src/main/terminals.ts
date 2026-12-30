@@ -7,6 +7,7 @@ import { validate } from 'uuid';
 import type { Agent, TerminalOptions } from '@/preload';
 
 import { core } from './core';
+import { handbook } from './handbook';
 import { shell } from './shell';
 
 /** What each agent takes ahead of a session's id to resume it. */
@@ -41,7 +42,7 @@ const stop = (id: string) => {
   entity?.kill();
 };
 
-/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace, and whose .agents connects Antigravity. */
+/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace, whose .agents connects Antigravity, and whose AGENTS.md tells each of RowSurf. */
 const start = (
   sender: WebContents,
   id: string,
@@ -66,6 +67,9 @@ const start = (
   writeFileSync(path.join(cwd, '.mcp.json'), config);
   writeFileSync(path.join(cwd, '.agents', 'mcp_config.json'), config);
   writeFileSync(path.join(cwd, '.agents', 'hooks.json'), shell.hooks);
+  writeFileSync(path.join(cwd, 'AGENTS.md'), handbook);
+  // Claude Code reads AGENTS.md itself only since 2.1.277, and not when the user's home folder has a CLAUDE.md.
+  writeFileSync(path.join(cwd, 'CLAUDE.md'), '@AGENTS.md');
 
   stop(id);
 
