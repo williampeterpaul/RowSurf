@@ -143,6 +143,8 @@ const RowsGrid: FunctionComponent<Props> = ({
   const tooltip = useRef<(target?: CellTarget) => void>(null);
   const region = useRef({ x: 0, y: 0, width: 0, height: 0, tx: 0, ty: 0 });
   const rowHover = useRef(-1);
+  // The edit under way, saved to the cell its editor opened on, as a run or an agent can move the rows under it.
+  const edit = useRef<(entry: Cell) => void>(null);
 
   const { ids, final, filters } = rows.result;
   // Ten rows stand in for the first while they load; once they have, a blank one follows the last, to type or paste
@@ -180,8 +182,10 @@ const RowsGrid: FunctionComponent<Props> = ({
   const getCellContent = useCallback(
     ([col, index]: Item): GridCell => {
       const row = rows.at(index);
-      const { field, value, width } = columns[col];
+      const { field, value, width } = columns[col] ?? {};
 
+      // Glide reads the cell under the pointer, which can rest where the table opened next has no column.
+      if (!value) return cell.text('');
       if (row) return value(row);
       if (final && index === ids.length)
         return field ? cell.content(field, { cells: [] }) : cell.text('');
@@ -254,6 +258,9 @@ const RowsGrid: FunctionComponent<Props> = ({
     setCurrent(undefined);
     editor.current?.scrollTo(0, 0, 'vertical');
   }, [filterKey]);
+
+  // A menu left open as another table opens would delete the column it opened from, not the one it's over.
+  useEffect(() => setOverlay(undefined), [table]);
 
   // The agents beside the grid can ask which rows are picked.
   useEffect(() => {
@@ -536,15 +543,32 @@ const RowsGrid: FunctionComponent<Props> = ({
                   return openProperties(field, row, bounds);
               }
             }}
-            // Enter opens a cell's properties, as a click does.
             onCellActivated={([col, index], { inputType }) => {
               const { field } = columns[col] ?? {};
               const row = rows.at(index);
               const bounds = editor.current?.getBounds(col, index);
 
+              if (!field) return;
+
+              // Text is saved as typed, a number read from what was typed, and a select's option as picked. A value put
+              // in the blank row below the last, not a blank (null's typeof is 'object'), makes a row.
+              edit.current = ({ data }) => {
+                const value =
+                  data.input === undefined
+                    ? data.value
+                    : field.control === 'number'
+                    ? clipboard.read(field, data.input)
+                    : data.input || null;
+
+                if (value === undefined) return;
+                if (row) fields.insert([{ field: field.id, row, value }]);
+                else if (typeof value !== 'object')
+                  add([{ [field.id]: value }]);
+              };
+
+              // Enter opens a cell's properties, as a click does.
               if (
                 inputType === 'keyboard' &&
-                field &&
                 row &&
                 bounds &&
                 cell.content(field, row).data.variant === 'properties'
@@ -585,26 +609,7 @@ const RowsGrid: FunctionComponent<Props> = ({
               if (!entry.readonly)
                 fields.insert([{ field: field.id, row, value }]);
             }}
-            // Text is saved as typed, a number read from what was typed, and a select's option as picked. A value put
-            // in the blank row below the last, not a blank (null's typeof is 'object'), makes a row.
-            onCellEdited={([col, index], entry) => {
-              const { field } = columns[col] ?? {};
-              const row = rows.at(index);
-
-              if (!field || (!row && index !== ids.length)) return;
-
-              const { data } = entry as Cell;
-              const value =
-                data.input === undefined
-                  ? data.value
-                  : field.control === 'number'
-                  ? clipboard.read(field, data.input)
-                  : data.input || null;
-
-              if (value === undefined) return;
-              if (row) fields.insert([{ field: field.id, row, value }]);
-              else if (typeof value !== 'object') add([{ [field.id]: value }]);
-            }}
+            onCellEdited={(_, entry) => edit.current?.(entry as Cell)}
             // Text copied with a newline at its end has an empty last line, which is no row of its own.
             onPaste={(target, values) => {
               paste(

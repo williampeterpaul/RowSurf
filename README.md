@@ -62,7 +62,7 @@ RowSurf is a spreadsheet whose columns can work out each row's value.
 | **Enrich**   | Finds or verifies emails, phone numbers, people and companies with a data provider        | The provider's key                                       |
 | **Send**     | Adds the row to HubSpot or an outreach campaign, or sends it to a webhook or any HTTP API | The service's key, if it has one                         |
 
-- **Work with an agent.** The side panel opens your own Claude Code, Codex or Antigravity, already connected to your tables. It knows which table you have open and which rows you've selected, and can add columns, run them and read what they find.
+- **Work with an agent.** The side panel opens your own Claude Code, Codex or Antigravity, already connected to your tables. It knows which table you have open and which rows you've selected, and can open, sort and filter tables, add columns, run them and read what they find.
 - **Work with big tables.** Scrolling, searching and sorting stay quick at 100,000 rows.
 - **Bring your own data.** Import CSV and XLSX files, and export to CSV.
 - **Stay within limits.** Runs keep to each provider's rate limits.

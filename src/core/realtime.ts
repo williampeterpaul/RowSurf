@@ -6,7 +6,7 @@ import type { CellShallow } from '@/core/records/cells';
 export type CellPatch = Partial<CellShallow> &
   Pick<CellShallow, 'item' | 'field' | 'state'>;
 
-/** Each topic names the router whose queries a write changes. `cell` and `row` carry what the live subscriptions need, and `tool` the tool an agent executed and its result's type, for the window to send as usage data; the rest only tell the window what to fetch again. */
+/** Each topic names the router whose queries a write changes. `cell` and `row` carry what the live subscriptions need, `tool` the tool an agent executed and its result's type, for the window to send as usage data, and `window` the table an agent opens there with its filters, as the toolbar writes them; the rest only tell the window what to fetch again. */
 export type Topics = {
   cell: { cells: CellPatch[] };
   row: Pick<Table, 'id'>;
@@ -16,6 +16,7 @@ export type Topics = {
   job: void;
   context: void;
   tool: { tool: string; type: unknown };
+  window: Record<string, string>;
 };
 
 export type Message = {

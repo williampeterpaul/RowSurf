@@ -1,4 +1,9 @@
+import { z } from 'zod';
+
 import { BadRequest } from '@/core/errors';
+import { query } from '@/core/query/rows';
+import { rows as where, toolbar } from '@/core/query/where';
+import { publish } from '@/core/realtime';
 import { fields } from '@/core/records/fields';
 import { page } from '@/shared/schema';
 import service from '@/core/services/rows';
@@ -39,4 +44,27 @@ const get = defineTool({
   }
 });
 
-export default [get];
+const open = defineTool({
+  name: 'window_open',
+  title: 'Open a table',
+  description:
+    "Open a table in the user's window with these filters and sort, in place of what they're looking at, so do it when they ask to see something. What you leave out is cleared: to change the table they have open, pass the where window_get gives with the change. count is how many rows it shows.",
+  capability: 'read',
+
+  input: where.omit({ dateAdded: true }),
+
+  async execute(db, scope, input) {
+    tablesService.get(db, input.table, scope);
+    query.verify(db, scope, input, input.table);
+
+    publish(
+      scope.workspace,
+      'window',
+      z.encode(toolbar.rows, input) as Record<string, string>
+    );
+
+    return { count: query.count(db, scope, input) };
+  }
+});
+
+export default [get, open];

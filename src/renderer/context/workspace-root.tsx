@@ -1,5 +1,6 @@
 import { FunctionComponent, ReactNode, useContext } from 'react';
 import { useSubscription } from '@trpc/tanstack-react-query';
+import { useLocation } from 'wouter';
 
 import { analytics } from '@/renderer/analytics';
 import { IntegrationsProvider } from '@/renderer/context/integrations';
@@ -10,10 +11,12 @@ import {
 } from '@/renderer/context/workspaces';
 import { queryClient, trpc } from '@/renderer/trpc';
 
-// Fetches again what the workspace's writes change, wherever they come from, and sends the tools its agents execute as usage data, which only the window knows is on.
+// Fetches again what the workspace's writes change, wherever they come from, opens the tables its agents show, and sends the tools they execute as usage data, which only the window knows is on.
 const WorkspaceChanges: FunctionComponent = () => {
   const workspaces = useContext(WorkspacesContext);
   const rows = useContext(RowsContext);
+
+  const [, navigate] = useLocation();
 
   useSubscription(
     trpc.workspace.changes.subscriptionOptions(
@@ -21,6 +24,11 @@ const WorkspaceChanges: FunctionComponent = () => {
       {
         onData: ({ topic, data }) => {
           if (topic === 'tool') return analytics.capture('tool_executed', data);
+          if (topic === 'window') {
+            const { table, ...filters } = data;
+
+            return navigate(`/tables/${table}?${new URLSearchParams(filters)}`);
+          }
 
           void queryClient.invalidateQueries(trpc[topic].pathFilter());
           // A column or context entry changing can leave a whole column stale, which the core sends

@@ -4,6 +4,7 @@ export const handbook = `# RowSurf
 You're in a terminal in RowSurf's side panel, beside the table the user has open. RowSurf is a spreadsheet on the user's computer whose columns can work out each row's value: AI research on the web, AI classification, formulas, and calls to the APIs the user has keys for, paced to their rate limits. The rowsurf MCP server's tools read and change its tables, and the user sees each change there as it's made.
 
 - When the user says "this table" or "these rows", call window_get: it gives the table they have open and the rows they've selected.
+- When they ask to open, sort or filter a table, or to see some of its rows, call window_open: it shows them the table that way.
 - This folder is RowSurf's own, out of the user's sight, and RowSurf rewrites this file as each tab opens. Save what you make for the user in their Downloads folder.
 
 ## Approach

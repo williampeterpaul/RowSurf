@@ -45,7 +45,7 @@ export const router = createRouter({
     remove: procedure
       .input(z.object({ id: ref.workspace }))
       .mutation(({ ctx, input }) => workspaces.remove(ctx.db, input.id)),
-    // The workspace's writes, and the tools its agents execute; cells and rows reach the window through their own subscriptions.
+    // The workspace's writes, the tools its agents execute and the tables they open; cells and rows reach the window through their own subscriptions.
     changes: workspaceProcedure.subscription(async function* ({ ctx, signal }) {
       try {
         for await (const [message] of on(events, ctx.scope.workspace, {
