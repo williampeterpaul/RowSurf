@@ -6,7 +6,7 @@ import { render } from '@/core/ai/render';
 import { openaiApi } from '@/core/ai/openai/api';
 import { research as researchPrompt } from '@/core/registries/ai/fields/research';
 
-import { question } from './shared';
+import { ai } from './shared';
 import type { Runner } from './types';
 
 type Action = { query?: string; queries?: string[]; url?: string | null };
@@ -14,7 +14,7 @@ type Action = { query?: string; queries?: string[]; url?: string | null };
 export const research: Runner = {
   capacity: openaiApi.capacity,
   provider: 'OpenAI',
-  ...question,
+  ...ai,
   execute: async (field, payload, db) => {
     const steps: NonNullable<Metadata['steps']> = [];
     const { value, ...metadata } = await openaiApi.object(

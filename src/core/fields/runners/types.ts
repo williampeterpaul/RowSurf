@@ -26,7 +26,7 @@ export type Runner = {
   batch?: number;
   row?: boolean;
   cache?: boolean;
-  /** What a cell asks, from its inputs; a TRPCError it throws fails the cell with its message, unasked. */
+  /** A cell's payload, from its inputs; a TRPCError it throws fails the cell with its message, before it runs. */
   render: (field: Field, inputs: Inputs) => string;
   execute: (field: Column, payload: string, db: Database) => Promise<Outcome>;
 };

@@ -7,7 +7,7 @@ import { types } from '@/shared/fields/types';
 import { ref } from '@/shared/schema';
 
 const prompt =
-  'The question it asks of each row. Put what it reads in braces: a column to its left as {{field:<id>}}, an AI context entry as {{context:<key>}}';
+  'What it works out for each row, in words. Put what it reads in braces: a column to its left as {{field:<id>}}, an AI context entry as {{context:<key>}}';
 
 const name = z.string().min(1).max(200).describe('What to call it');
 

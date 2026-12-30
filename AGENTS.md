@@ -38,6 +38,7 @@ ESLint enforces who may import what: the window takes only types from the core, 
 
 - Give it a client in `src/core/vendors/<name>` with one method per endpoint, named from the endpoint's path. Follow the provider's own documentation and link it in the pull request.
 - Give its columns their own schema in `src/shared`, handler in `src/core`, and editor in `src/renderer`, even when they look like another provider's.
+- An AI provider needs no column: put its client in `src/core/ai/<name>` and its models in `src/shared/fields/models.ts`, for Generate columns to call.
 - Add it to `src/shared/registries/integrations/integrations.json` with its rate limits and logo.
 
 ## Care

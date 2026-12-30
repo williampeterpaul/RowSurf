@@ -20,9 +20,23 @@
     "description": "Connect with Claude to use Anthropic's AI models",
     "help": "Create an API key in the Claude Console under API keys, scoped to one workspace, and copy it straight away: the Console shows it only once.",
     "logo": "/images/integrations/claude.svg",
-    "multiple": true,
+    "multiple": false,
     "limits": {
       "concurrent": 5
+    }
+  },
+  {
+    "key": "xAI",
+    "name": "xAI",
+    "group": "AI",
+    "description": "Connect with xAI to use its Grok models",
+    "help": "Create an API key in the Grok Console under API Keys.",
+    "logo": "/images/integrations/xai.svg",
+    "multiple": false,
+    "limits": {
+      "concurrent": 20,
+      "rpm": 1800,
+      "tpm": 10000000
     }
   },
   {

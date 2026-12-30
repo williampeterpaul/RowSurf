@@ -45,10 +45,10 @@ export const keys = {
 
     return decode(row);
   },
-  /** The app's key for the provider, secrets included; refused while there is none to call with. */
+  /** The app's key for the provider, secrets included, marked as used now; refused while there is none to call with. */
   provider: (
     db: Database,
-    provider: 'OpenAI' | 'TypeSafe'
+    provider: 'OpenAI' | 'Claude' | 'xAI' | 'TypeSafe'
   ): Integration & { token: string } => {
     const row = db
       .select()
@@ -62,6 +62,11 @@ export const keys = {
       throw new BadRequest(
         `Add your ${provider} key in Settings > Integrations`
       );
+
+    db.update(table)
+      .set({ accessedAt: new Date() })
+      .where(eq(table.id, entity.id))
+      .run();
 
     return { ...entity, token: entity.token };
   },

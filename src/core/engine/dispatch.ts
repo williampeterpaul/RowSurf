@@ -4,6 +4,7 @@ import type Field from '@/shared/entities/field';
 import type Item from '@/shared/entities/item';
 import type Table from '@/shared/entities/table';
 import { upstream } from '@/shared/fields/definition';
+import { models, type Model } from '@/shared/fields/models';
 import { keys } from '@/core/keys';
 import { runners } from '@/core/fields/runners';
 import { tokens } from '@/core/fields/runners/shared';
@@ -170,10 +171,12 @@ export const dispatch = async (db: Database, table: Table['id']) => {
         : [])
     ];
     const size = runner.batch ?? 1;
-    const key = runner.provider
+    const provider =
+      runner.provider ?? models[field.metadata.model as Model]?.provider;
+    const key = provider
       ? keys.limits(
           db,
-          runner.provider,
+          provider,
           field.metadata.integration as string | undefined
         )
       : null;

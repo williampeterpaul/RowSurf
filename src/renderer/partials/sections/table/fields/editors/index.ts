@@ -14,6 +14,7 @@ import {
   IconSparkles,
   IconTool,
   IconUserSearch,
+  IconWand,
   IconWebhook,
   IconWorld,
   IconWorldSearch,
@@ -31,6 +32,7 @@ import type { Type } from '@/shared/fields/types';
 
 import { BlitzEditor } from './blitz';
 import { BounceBanEditor } from './bounceban';
+import { CompletionEditor } from './completion';
 import { DeeplineEditor } from './deepline';
 import { FindymailEditor } from './findymail';
 import { FormulaEditor } from './formula';
@@ -107,6 +109,14 @@ export const ui: Record<Field['type'], UI> = {
     Editor: promptEditor('What does {{Company}} sell, and who to?'),
     tooltip: (metadata, control) =>
       control === 'object' ? undefined : metadata?.reasoning,
+    controls: { object: { view: 'properties' } },
+    preset: false,
+    width: 300
+  },
+  completion: {
+    icon: IconWand,
+    Editor: CompletionEditor,
+    tooltip: () => undefined,
     controls: { object: { view: 'properties' } },
     preset: false,
     width: 300

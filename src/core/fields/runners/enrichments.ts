@@ -32,7 +32,7 @@ const enrichment = <S extends { content: Pair[] }>(
 ): Runner => ({
   capacity,
   provider,
-  // What the tool is asked for a row, and nothing of the row itself, so rows that ask the same share one response.
+  // What the tool is given for a row, and nothing of the row itself, so rows that give the same share one response.
   render: (field, inputs) => {
     const { content } = field.metadata as S;
     const row = tokens(inputs);

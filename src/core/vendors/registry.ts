@@ -4,6 +4,7 @@ import type { Database } from '@/core/database';
 import { claudeApi } from '@/core/ai/claude/api';
 import { openaiApi } from '@/core/ai/openai/api';
 import { typesafeApi } from '@/core/ai/typesafe/api';
+import { xaiApi } from '@/core/ai/xai/api';
 import { keys } from '@/core/keys';
 import { mapError } from '@/core/vendors/account';
 import { BetterContactApi } from '@/core/vendors/bettercontact/api';
@@ -76,6 +77,7 @@ const catalogs: Record<string, (integration: Integration) => Catalog> = {
 const tests: Record<string, (integration: Integration) => Promise<unknown>> = {
   OpenAI: (integration) => openaiApi.test(integration),
   Claude: (integration) => claudeApi.test(integration),
+  xAI: (integration) => xaiApi.test(integration),
   TypeSafe: (integration) => typesafeApi.test(integration),
   Instantly: (integration) => new InstantlyApi(integration).test(),
   Smartlead: (integration) => new SmartleadApi(integration).test(),

@@ -6,6 +6,7 @@ import { retryDelay } from '@/core/engine/errors';
 import { log } from '@/shared/log';
 
 import { actions } from './actions';
+import { completion } from './completion';
 import { decision } from './decision';
 import { enrichments } from './enrichments';
 import { formula } from './formula';
@@ -17,6 +18,7 @@ export type { Outcome } from './types';
 export const runners: Partial<Record<Field['type'], Runner>> = {
   research,
   decision,
+  completion,
   formula,
   ...enrichments,
   ...actions

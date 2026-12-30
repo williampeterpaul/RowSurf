@@ -27,6 +27,7 @@ import { treg } from '@/shared/enrichments/treg/schema';
 import { ref } from '@/shared/schema';
 
 import { controls, scalars, type Property } from './controls';
+import { model } from './models';
 import {
   prompt,
   references as referencesPrompt,
@@ -95,7 +96,7 @@ export const types = {
   decision: {
     name: 'Classify',
     description:
-      'Judges each row against metadata.prompt from the row alone. It picks an answer and never writes one or searches: as boolean, yes or no; as select, one of metadata.options; as number, an expected fit score from 0 to 100, never a count, amount or date.',
+      'Judges each row against metadata.prompt from the row alone. It picks a value and never writes one or searches: as boolean, yes or no; as select, one of metadata.options; as number, an expected fit score from 0 to 100, never a count, amount or date.',
     group: null,
     runnable: true,
     editable: true,
@@ -118,10 +119,29 @@ export const types = {
       references.prompt(typeof prompt === 'string' ? prompt : null),
     compute: null
   },
+  completion: {
+    name: 'Generate',
+    description:
+      'Resolves metadata.prompt for each row as its control holds, from the row alone, with the AI model in metadata.model. Use it to write, summarize, rewrite, translate or extract; it never searches the web. As object, it fills each of metadata.properties at once.',
+    group: null,
+    runnable: true,
+    editable: true,
+    controls: [...scalars, 'object'],
+    metadata: metadataPrompt.extend({
+      model: model
+        .default('gpt-6-luna')
+        .describe(
+          "The model it calls, with its provider's key in Settings; gpt-6-luna by default. Each provider's are listed from the quickest and cheapest to the most capable"
+        )
+    }),
+    references: ({ prompt }) =>
+      references.prompt(typeof prompt === 'string' ? prompt : null),
+    compute: null
+  },
   formula: {
     name: 'Formula',
     description:
-      "Works out each row's value from the row with one JavaScript expression in metadata.script, such as {{field:<id>}} > 200 ? 'Large' : 'Small'. It never asks AI or searches per row.",
+      "Works out each row's value from the row with one JavaScript expression in metadata.script, such as {{field:<id>}} > 200 ? 'Large' : 'Small'. It never calls AI or searches per row.",
     group: null,
     runnable: true,
     editable: true,

@@ -10,7 +10,7 @@ export const tokens = ({ row, context }: Inputs): Record<string, unknown> => ({
   )
 });
 
-export const question = {
+export const ai = {
   row: true,
   render: (field, inputs) =>
     render({

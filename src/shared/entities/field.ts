@@ -9,6 +9,7 @@ type Type =
   | 'research'
   | 'property'
   | 'decision'
+  | 'completion'
   | 'formula'
   | 'enrichment_treg'
   | 'enrichment_deepline'

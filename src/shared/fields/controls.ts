@@ -52,7 +52,7 @@ export const controls: Record<Field['control'], Control> = {
     metadata: z.object({}),
     parse: (value) => String(value).trim().slice(0, 2000) || null,
     display: (value) => value,
-    schema: () => z.string().max(500).nullable()
+    schema: () => z.string().max(2000).nullable()
   },
   number: {
     metadata: z.object({}),
@@ -78,7 +78,15 @@ export const controls: Record<Field['control'], Control> = {
         ? String(value)
         : undefined,
     display: (value) => value,
-    schema: ({ options }) => z.enum(options as [string, ...string[]]).nullable()
+    // Claude can return an option with its capitals changed.
+    schema: ({ options }) =>
+      z.preprocess(
+        (value) =>
+          (options as string[]).find(
+            (option) => option.toLowerCase() === String(value).toLowerCase()
+          ) ?? value,
+        z.enum(options as [string, ...string[]]).nullable()
+      )
   },
   object: {
     metadata: z.object({

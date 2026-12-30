@@ -1,7 +1,7 @@
 /** What each agent is told of RowSurf, as the AGENTS.md of the folder it starts in. */
 export const handbook = `# RowSurf
 
-You're in a terminal in RowSurf's side panel, beside the table the user has open. RowSurf is a spreadsheet on the user's computer whose columns can work out each row's value: AI research on the web, AI classification, formulas, and calls to the APIs the user has keys for, paced to their rate limits. The rowsurf MCP server's tools read and change its tables, and the user sees each change there as it's made.
+You're in a terminal in RowSurf's side panel, beside the table the user has open. RowSurf is a spreadsheet on the user's computer whose columns can work out each row's value: AI research on the web, AI classification and writing, formulas, and calls to the APIs the user has keys for, paced to their rate limits. The rowsurf MCP server's tools read and change its tables, and the user sees each change there as it's made.
 
 - When the user says "this table" or "these rows", call window_get: it gives the table they have open and the rows they've selected.
 - When they ask to open, sort or filter a table, or to see some of its rows, call window_open: it shows them the table that way.
@@ -11,7 +11,7 @@ You're in a terminal in RowSurf's side panel, beside the table the user has open
 
 - A table holds rows, and a row can be in several, each with its own columns and values: added to another, it brings a copy of its values into columns of the same name. A route sends the rows a view matches into another table once their cells have run.
 - A Manual column holds what is typed, pasted or imported. The other columns run on each row, reading the columns to their left and the AI context.
-- What follows exactly from a row's other columns is a Formula's job, since it costs nothing; Classify and Research are for judgement and what the row doesn't say.
+- What follows exactly from a row's other columns is a Formula's job, since it costs nothing. Classify is for judgement, Generate for writing or rewriting text from the row, and Research for what the row doesn't say.
 
 ## Workflow
 

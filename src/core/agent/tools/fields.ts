@@ -23,6 +23,7 @@ const summary = (
   type: field.type,
   control: field.control,
   prompt: field.metadata.prompt,
+  model: field.metadata.model,
   script: field.metadata.script,
   options: field.metadata.options,
   properties: field.metadata.properties,
@@ -85,7 +86,7 @@ const update = defineTool({
   name: 'column_update',
   title: 'Change a column',
   description:
-    "Rename a column, change what it holds or its settings, or move it among its table's columns. A column must stay right of the columns its prompt reads, and left of the columns that read it. Changing a column's prompt, script, control, options, properties or condition makes its done and skipped cells stale, for column_run to redo. A property column of an object column follows its property: it can only move, and the property can't be removed while a column reads it. A property column of a json column can be renamed, retyped or set to another key.",
+    "Rename a column, change what it holds or its settings, or move it among its table's columns. A column must stay right of the columns its prompt reads, and left of the columns that read it. Changing a column's prompt, model, script, control, options, properties or condition makes its done and skipped cells stale, for column_run to redo. A property column of an object column follows its property: it can only move, and the property can't be removed while a column reads it. A property column of a json column can be renamed, retyped or set to another key.",
   capability: 'write',
 
   input: service.schemas.update,
