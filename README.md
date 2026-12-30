@@ -31,6 +31,7 @@
   <img src="src/renderer/public/images/integrations/openai.svg" alt="OpenAI" title="OpenAI" height="28">
   <img src="src/renderer/public/images/integrations/claude.svg" alt="Claude" title="Claude" height="28">
   <img src="src/renderer/public/images/integrations/xai.svg" alt="xAI" title="xAI" height="28">
+  <img src="src/renderer/public/images/integrations/gemini.svg" alt="Gemini" title="Gemini" height="28">
   <img src="src/renderer/public/images/integrations/typesafe.png" alt="TypeSafe" title="TypeSafe" height="28">
   <img src="src/renderer/public/images/integrations/treg.svg" alt="Treg" title="Treg" height="28">
   <img src="src/renderer/public/images/integrations/deepline.svg" alt="Deepline" title="Deepline" height="28">
@@ -59,7 +60,7 @@ RowSurf is a spreadsheet whose columns can work out each row's value.
 | Column       | What it does for each row                                                                 | Needs                                                    |
 | ------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | **Research** | Answers a question from the row, or from a web search when the row isn't enough           | An OpenAI key                                            |
-| **Generate** | Writes, summarizes or extracts from the row with a model from OpenAI, Claude or xAI       | That provider's key                                      |
+| **Generate** | Writes, summarizes or extracts from the row with an OpenAI, Claude, xAI or Gemini model   | That provider's key                                      |
 | **Classify** | Answers yes or no, picks one of your options, or scores from 0 to 100                     | A TypeSafe key                                           |
 | **Formula**  | Works out a value with a JavaScript expression                                            | Nothing, or an OpenAI key to write it from a description |
 | **Enrich**   | Finds or verifies emails, phone numbers, people and companies with a data provider        | The provider's key                                       |

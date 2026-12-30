@@ -1,5 +1,6 @@
 import type { Value } from '@/shared/entities/cell';
 import { claudeApi } from '@/core/ai/claude/api';
+import { geminiApi } from '@/core/ai/gemini/api';
 import { openaiApi } from '@/core/ai/openai/api';
 import { render } from '@/core/ai/render';
 import { xaiApi } from '@/core/ai/xai/api';
@@ -10,7 +11,12 @@ import { models, type Model } from '@/shared/fields/models';
 import { ai } from './shared';
 import type { Runner } from './types';
 
-const apis = { OpenAI: openaiApi, Claude: claudeApi, xAI: xaiApi };
+const apis = {
+  OpenAI: openaiApi,
+  Claude: claudeApi,
+  xAI: xaiApi,
+  Gemini: geminiApi
+};
 
 export const completion: Runner = {
   capacity: { name: 'completion', concurrent: 5, limits: [] },
@@ -31,7 +37,8 @@ export const completion: Runner = {
             openai: { reasoningEffort: 'low', reasoningSummary: null },
             anthropic: { effort: 'low' },
             // xAI refuses to store a response for a team with zero data retention.
-            xai: { reasoningEffort: 'low', store: false }
+            xai: { reasoningEffort: 'low', store: false },
+            google: { thinkingConfig: { thinkingLevel: 'low' } }
           }
         }
       );

@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import type { Database } from '@/core/database';
 import { claudeApi } from '@/core/ai/claude/api';
+import { geminiApi } from '@/core/ai/gemini/api';
 import { openaiApi } from '@/core/ai/openai/api';
 import { typesafeApi } from '@/core/ai/typesafe/api';
 import { xaiApi } from '@/core/ai/xai/api';
@@ -78,6 +79,7 @@ const tests: Record<string, (integration: Integration) => Promise<unknown>> = {
   OpenAI: (integration) => openaiApi.test(integration),
   Claude: (integration) => claudeApi.test(integration),
   xAI: (integration) => xaiApi.test(integration),
+  Gemini: (integration) => geminiApi.test(integration),
   TypeSafe: (integration) => typesafeApi.test(integration),
   Instantly: (integration) => new InstantlyApi(integration).test(),
   Smartlead: (integration) => new SmartleadApi(integration).test(),

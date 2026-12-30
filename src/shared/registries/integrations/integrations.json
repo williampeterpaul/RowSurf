@@ -40,6 +40,18 @@
     }
   },
   {
+    "key": "Gemini",
+    "name": "Gemini",
+    "group": "AI",
+    "description": "Connect with Gemini to use Google's AI models",
+    "help": "Create an API key in Google AI Studio under API Keys.",
+    "logo": "/images/integrations/gemini.svg",
+    "multiple": false,
+    "limits": {
+      "concurrent": 5
+    }
+  },
+  {
     "key": "TypeSafe",
     "name": "TypeSafe",
     "group": "AI",

@@ -48,7 +48,7 @@ export const keys = {
   /** The app's key for the provider, secrets included, marked as used now; refused while there is none to call with. */
   provider: (
     db: Database,
-    provider: 'OpenAI' | 'Claude' | 'xAI' | 'TypeSafe'
+    provider: 'OpenAI' | 'Claude' | 'xAI' | 'Gemini' | 'TypeSafe'
   ): Integration & { token: string } => {
     const row = db
       .select()
