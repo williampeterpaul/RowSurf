@@ -84,6 +84,11 @@ div[data-rfd-drag-handle-draggable-id] {
   & :is(a, button, input, select, textarea, [tabindex]) {
     app-region: no-drag;
   }
+
+  /* The page never sees a press that drags, so one closes what's open first. */
+  :root:has(.mantine-Popover-dropdown, .mantine-Menu-dropdown) & {
+    app-region: no-drag;
+  }
 }
 
 @utility markdown {

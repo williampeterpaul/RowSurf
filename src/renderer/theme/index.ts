@@ -189,8 +189,11 @@ export const theme = createTheme({
       }
     }),
     Menu: Menu.extend({
-      // A right-click on a context menu's target stops short of the document, so only capture sees it.
-      defaultProps: { clickOutsideCapture: true },
+      defaultProps: {
+        clickOutsideEvents: ['pointerdown', 'keydown'],
+        // A right-click on a context menu's target stops short of the document, so only capture sees it.
+        clickOutsideCapture: true
+      },
       classNames: {
         divider: 'border-border',
         item: 'px-2 py-1',
@@ -200,7 +203,12 @@ export const theme = createTheme({
       styles: { dropdown: { '--menu-item-hover': 'var(--app-hover-color)' } }
     }),
     Popover: Popover.extend({
-      defaultProps: { shadow: 'md', transitionProps: { duration: 0 } }
+      defaultProps: {
+        shadow: 'md',
+        transitionProps: { duration: 0 },
+        // The grid cancels a press on it, so no mousedown follows to close on.
+        clickOutsideEvents: ['pointerdown']
+      }
     }),
     Tooltip: Tooltip.extend({
       defaultProps: { transitionProps: { duration: 0 } }

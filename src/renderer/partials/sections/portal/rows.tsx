@@ -22,7 +22,11 @@ import {
   Text,
   useComputedColorScheme
 } from '@mantine/core';
-import { useHotkeys, useThrottledCallback } from '@mantine/hooks';
+import {
+  useHotkeys,
+  useThrottledCallback,
+  useWindowEvent
+} from '@mantine/hooks';
 import { IconPlus } from '@tabler/icons-react';
 import {
   CompactSelection,
@@ -143,6 +147,8 @@ const RowsGrid: FunctionComponent<Props> = ({
   const tooltip = useRef<(target?: CellTarget) => void>(null);
   const region = useRef({ x: 0, y: 0, width: 0, height: 0, tx: 0, ty: 0 });
   const rowHover = useRef(-1);
+  // What was open as the pointer went down, heard at the window, as the press closes a menu before React hears it.
+  const overlayOnPress = useRef<Overlay>(undefined);
   // The edit under way, saved to the cell its editor opened on, as a run or an agent can move the rows under it.
   const edit = useRef<(entry: Cell) => void>(null);
 
@@ -247,6 +253,8 @@ const RowsGrid: FunctionComponent<Props> = ({
       { preventDefault: false }
     ]
   ]);
+
+  useWindowEvent('pointerdown', () => (overlayOnPress.current = overlay), true);
 
   useLayoutEffect(() => {
     if (container.current) setTheme(gridTheme(container.current));
@@ -421,14 +429,29 @@ const RowsGrid: FunctionComponent<Props> = ({
 
   const close = () => setOverlay(undefined);
 
-  const openProperties = (field: FieldListed, row: Row, bounds: Rectangle) =>
-    setOverlay({
-      type: 'properties',
-      field,
-      item: row.item.id,
-      value: cell.content(field, row).data.value,
-      bounds
-    });
+  // A click where the open one was opened from leaves it closed.
+  const toggle = (entry: Overlay) => {
+    const { type, bounds } = overlayOnPress.current ?? {};
+
+    if (
+      type !== entry.type ||
+      bounds?.x !== entry.bounds.x ||
+      bounds.y !== entry.bounds.y
+    )
+      setOverlay(entry);
+  };
+
+  const properties = (
+    field: FieldListed,
+    row: Row,
+    bounds: Rectangle
+  ): Overlay => ({
+    type: 'properties',
+    field,
+    item: row.item.id,
+    value: cell.content(field, row).data.value,
+    bounds
+  });
 
   // The selection bar slides in from below this; unclipped, it scrolls the page.
   return (
@@ -521,6 +544,9 @@ const RowsGrid: FunctionComponent<Props> = ({
               const { field } = columns[col] ?? {};
               const row = rows.at(index);
 
+              // Glide only takes focus as another cell is selected, and a popover this click closed had it.
+              editor.current?.focus();
+
               if (!field || !row || shiftKey) return;
 
               const entry = cell.content(field, row);
@@ -540,7 +566,7 @@ const RowsGrid: FunctionComponent<Props> = ({
                 case 'link':
                   return window.open(entry.data.text, '_blank');
                 case 'properties':
-                  return openProperties(field, row, bounds);
+                  return toggle(properties(field, row, bounds));
               }
             }}
             onCellActivated={([col, index], { inputType }) => {
@@ -573,7 +599,7 @@ const RowsGrid: FunctionComponent<Props> = ({
                 bounds &&
                 cell.content(field, row).data.variant === 'properties'
               )
-                openProperties(field, row, bounds);
+                setOverlay(properties(field, row, bounds));
             }}
             // While no rows are picked, Delete pastes blanks over the cells picked; picked, the rows are deleted. A
             // checkbox ticks from Space or Enter.
@@ -623,7 +649,7 @@ const RowsGrid: FunctionComponent<Props> = ({
               const { field } = columns[col] ?? {};
 
               if (field)
-                setOverlay({
+                toggle({
                   type: localEventX >= bounds.width - 30 ? 'menu' : 'settings',
                   field,
                   bounds
