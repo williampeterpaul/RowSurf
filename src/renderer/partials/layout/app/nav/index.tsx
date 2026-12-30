@@ -23,7 +23,9 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { FunctionComponent, useContext } from 'react';
 
+import IconButton from '@/renderer/components/icon-button';
 import { WorkspacesContext } from '@/renderer/context/workspaces';
+import { useCreateTable } from '@/renderer/hooks/use-create-table';
 import { useSettings } from '@/renderer/hooks/use-settings';
 import { useUpdate } from '@/renderer/hooks/use-update';
 import { trpc } from '@/renderer/trpc';
@@ -115,6 +117,7 @@ const Navbar: FunctionComponent<Props> = ({
   const tables = useQuery(
     trpc.table.list.queryOptions({ workspace: workspaces.id })
   );
+  const createTable = useCreateTable({ navigate: true });
 
   const actions: NavItemProps[] = [
     {
@@ -153,15 +156,26 @@ const Navbar: FunctionComponent<Props> = ({
 
       <ScrollArea className='min-h-0' flex={1} scrollbars='y'>
         <div className='flex flex-col gap-0.5 p-1.5'>
-          <Text
-            size='xs'
-            fw={500}
-            c='dimmed'
-            truncate
-            className='px-2 py-1 collapsed:hidden'
+          <Group
+            justify='space-between'
+            wrap='nowrap'
+            className='h-6.5 px-2 collapsed:hidden'
           >
-            Tables
-          </Text>
+            <Text size='xs' fw={500} c='dimmed' truncate>
+              Tables
+            </Text>
+            <IconButton
+              label='New table'
+              shortcut='N'
+              size='sm'
+              onClick={() => {
+                createTable.mutate();
+                onNavigate?.();
+              }}
+            >
+              <IconPlus size={14} />
+            </IconButton>
+          </Group>
           {tables.isPending ? (
             [60, 45, 70, 50].map((width, i) => (
               <Group
