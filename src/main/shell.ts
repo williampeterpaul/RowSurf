@@ -59,7 +59,7 @@ const unix: Shell = {
           // Where the installers put the agents, which a new computer's shell leaves out of PATH.
           'export PATH="$PATH:$HOME/.local/bin"',
           // Bash asks, so the line works in any shell.
-          `command -v ${agent} >/dev/null || bash -c 'read -rp "${agent} is not installed. Install it now? It can take a few minutes. [y/N] " answer; [[ $answer == [Yy]* ]] && ${unix.installers[agent]}' && ${unix.commands[agent]} ${args}`,
+          `command -v ${agent} >/dev/null || bash -c 'read -rp "Install ${agent} now? It can take a few minutes. [y/N] " answer; [[ $answer == [Yy]* ]] && ${unix.installers[agent]}' && ${unix.commands[agent]} ${args}`,
           'exec "$SHELL" -l'
         ].join('; ')
       ],
@@ -116,7 +116,7 @@ const windows: Shell = {
       [
         // Where the installers put the agents, which Windows adds to Path only for apps opened later.
         '$env:Path += ";$HOME\\.local\\bin;$env:LOCALAPPDATA\\Programs\\OpenAI\\Codex\\bin;$env:LOCALAPPDATA\\agy\\bin"',
-        `if (!(Get-Command ${agent} -ErrorAction Ignore)) { if ((Read-Host '${agent} is not installed. Install it now? It can take a few minutes. [y/N]') -notlike 'y*') { return }; powershell -NoProfile -Command '${windows.installers[agent]}' }`,
+        `if (!(Get-Command ${agent} -ErrorAction Ignore)) { if ((Read-Host 'Install ${agent} now? It can take a few minutes. [y/N]') -notlike 'y*') { return }; powershell -NoProfile -Command '${windows.installers[agent]}' }`,
         `${windows.commands[agent]} ${args}`
       ].join('; ')
     ],
