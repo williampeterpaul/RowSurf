@@ -39,12 +39,14 @@ const unix: Shell = {
     claude: 'curl -fsSL https://claude.ai/install.sh | bash',
     codex:
       'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh',
-    agy: 'curl -fsSL https://antigravity.google/cli/install.sh | bash'
+    agy: 'curl -fsSL https://antigravity.google/cli/install.sh | bash',
+    opencode: 'curl -fsSL https://opencode.ai/v2/install | bash'
   },
   commands: {
     claude: `claude --no-chrome --settings '{"enabledMcpjsonServers":["rowsurf"],"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":${hook}}]}]}}'`,
     codex: `codex -c "mcp_servers.rowsurf.url=$ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type="command",command=${hook}}]}]'`,
-    agy: 'agy --no-server'
+    agy: 'agy --no-server',
+    opencode: 'opencode'
   },
   hooks: `{"rowsurf":{"SessionStart":[{"command":${hook}}],"Stop":[{"command":${hook}}]}}`,
   open: (agent, args) => {
@@ -57,7 +59,7 @@ const unix: Shell = {
         '-ilc',
         [
           // Where the installers put the agents, which a new computer's shell leaves out of PATH.
-          'export PATH="$PATH:$HOME/.local/bin"',
+          'export PATH="$PATH:$HOME/.local/bin:$HOME/.opencode/bin"',
           // Bash asks, so the line works in any shell.
           `command -v ${agent} >/dev/null || bash -c 'read -rp "Install ${agent} now? It can take a few minutes. [y/N] " answer; [[ $answer == [Yy]* ]] && ${unix.installers[agent]}' && ${unix.commands[agent]} ${args}`,
           'exec "$SHELL" -l'
@@ -93,7 +95,8 @@ const windows: Shell = {
     claude: 'irm https://claude.ai/install.ps1 | iex',
     codex:
       '$env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex',
-    agy: 'irm https://antigravity.google/cli/install.ps1 | iex'
+    agy: 'irm https://antigravity.google/cli/install.ps1 | iex',
+    opencode: 'winget install --id Anomaly.OpenCode --exact'
   },
   commands: {
     claude: `claude --no-chrome --settings '${`{"enabledMcpjsonServers":["rowsurf"],"hooks":{"SessionStart":[{"hooks":[{"type":"command","shell":"powershell","command":"${hookWindows}"}]}]}}`.replaceAll(
@@ -101,7 +104,8 @@ const windows: Shell = {
       '\\"'
     )}'`,
     codex: `codex -c "mcp_servers.rowsurf.url=$env:ROWSURF_MCP_URL" -c mcp_servers.rowsurf.bearer_token_env_var=ROWSURF_MCP_TOKEN -c 'hooks.SessionStart=[{hooks=[{type=''command'',command=''powershell -NoProfile -Command ${hookWindows}''}]}]'`,
-    agy: 'agy --no-server'
+    agy: 'agy --no-server',
+    opencode: 'opencode'
   },
   hooks: `{"rowsurf":{"SessionStart":[{"command":"powershell -NoProfile -Command ${hookWindows}"}],"Stop":[{"command":"powershell -NoProfile -Command ${hookWindows}"}]}}`,
   open: (agent, args) => ({
@@ -115,7 +119,7 @@ const windows: Shell = {
       '-Command',
       [
         // Where the installers put the agents, which Windows adds to Path only for apps opened later.
-        '$env:Path += ";$HOME\\.local\\bin;$env:LOCALAPPDATA\\Programs\\OpenAI\\Codex\\bin;$env:LOCALAPPDATA\\agy\\bin"',
+        '$env:Path += ";$HOME\\.local\\bin;$env:LOCALAPPDATA\\Programs\\OpenAI\\Codex\\bin;$env:LOCALAPPDATA\\agy\\bin;$env:LOCALAPPDATA\\Microsoft\\WinGet\\Links"',
         `if (!(Get-Command ${agent} -ErrorAction Ignore)) { if ((Read-Host 'Install ${agent} now? It can take a few minutes. [y/N]') -notlike 'y*') { return }; powershell -NoProfile -Command '${windows.installers[agent]}' }`,
         `${windows.commands[agent]} ${args}`
       ].join('; ')

@@ -11,7 +11,11 @@ import { instructions } from './instructions';
 import { shell } from './shell';
 
 /** What each agent takes ahead of a session's id to resume it. */
-const resume = { claude: '--resume', codex: 'resume', agy: '--conversation' };
+const resume: Partial<Record<Agent, string>> = {
+  claude: '--resume',
+  codex: 'resume',
+  agy: '--conversation'
+};
 
 /** The arguments that resume the tab's last session, or none for a new tab or a session without a transcript, which no agent can resume. */
 const session = (agent: Agent, file: string) => {
@@ -21,7 +25,8 @@ const session = (agent: Agent, file: string) => {
     const id = agent === 'agy' ? entity.rootConversationId : entity.session_id;
 
     // The ID goes into the shell's command as it is, so it has to be one.
-    return validate(id) &&
+    return resume[agent] &&
+      validate(id) &&
       existsSync(entity.transcript_path ?? entity.transcriptPath)
       ? `${resume[agent]} ${id}`
       : '';
@@ -42,7 +47,7 @@ const stop = (id: string) => {
   entity?.kill();
 };
 
-/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace, whose .agents connects Antigravity, and whose AGENTS.md tells each of RowSurf. */
+/** Runs the user's shell with the agent open on the tab's last session, in a folder whose .mcp.json connects Claude Code to the workspace, whose .agents connects Antigravity, and whose AGENTS.md tells each of RowSurf. Codex and OpenCode take the server through their environment. */
 const start = (
   sender: WebContents,
   id: string,
@@ -83,7 +88,19 @@ const start = (
       COLORTERM: 'truecolor',
       ROWSURF_MCP_URL: url,
       ROWSURF_MCP_TOKEN: core.mcp.token,
-      ROWSURF_SESSION: file
+      ROWSURF_SESSION: file,
+      OPENCODE_CONFIG_CONTENT: JSON.stringify({
+        mcp: {
+          servers: {
+            rowsurf: {
+              type: 'remote',
+              url,
+              oauth: false,
+              headers: { Authorization: `Bearer ${core.mcp.token}` }
+            }
+          }
+        }
+      })
     },
     // Without it, node-pty stops a Windows terminal by running Electron as Node, which the app's fuses turn off.
     useConptyDll: true
